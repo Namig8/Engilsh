@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kompüter İnzibatçısı - İngilis Dili İmtahanı</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --success: #10b981;
+            --danger: #ef4444;
+            --border: #334155;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 850px;
+            background: var(--card);
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        h1, h2, h3 { margin-top: 0; }
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .badge {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 8px 0 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #0f172a;
+            color: var(--text);
+            font-size: 1rem;
+        }
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover { background: var(--primary-hover); }
+        button.secondary { background: #334155; }
+        button.secondary:hover { background: #475569; }
+        button.danger { background: var(--danger); }
+        .question-card {
+            background: #0f172a;
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .section-tag {
+            font-size: 0.8rem;
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .q-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 14px; line-height: 1.5; }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .option-label:hover { border-color: var(--primary); }
+        .option-label input { margin-right: 12px; transform: scale(1.2); }
+        .hidden { display: none !important; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px;
+            text-align: left;
+        }
+        th { background: #0f172a; }
+        .result-box {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        .score-circle {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--success);
+            margin: 15px 0;
+        }
+        .admin-link {
+            font-size: 0.85rem;
+            color: var(--muted);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-bar">
+        <div>
+            <span class="badge">Qrup: Kompüter İnzibatçısı</span>
+            <span class="badge">Fənn: İngilis Dili (A2)</span>
+        </div>
+        <span class="admin-link" onclick="toggleAdminLogin()">Admin Paneli</span>
+    </div>
+
+    <!-- GİRİŞ EKRANI -->
+    <div id="start-screen">
+        <h2>Computer Hardware, Memory & Number Systems Test</h2>
+        <p style="color: var(--muted);">İmtahan 20 sualdan ibarətdir. Səhifəni yeniləsəniz belə cavablarınız yaddaşda qalacaq. Başlamaq üçün ad və soyadınızı daxil edin.</p>
+        <label>Ad və Soyad:</label>
+        <input type="text" id="student-name" placeholder="Məsələn: Əli Məmmədov">
+        <button onclick="startExam()">İmtahana Başla</button>
+    </div>
+
+    <!-- İMTAHAN EKRANI -->
+    <div id="exam-screen" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <span id="display-student" style="font-weight:600; color:#60a5fa;"></span>
+            <span id="progress-text" style="color:var(--muted);">Cavablandırılıb: 0 / 20</span>
+        </div>
+        <div id="questions-container"></div>
+        <button onclick="submitExam()" style="width:100%; padding:15px; font-size:1.1rem; background:var(--success);">İmtahanı Bitir və Göndər</button>
+    </div>
+
+    <!-- NƏTİCƏ EKRANI -->
+    <div id="result-screen" class="hidden result-box">
+        <h2>İmtahan Tamamlandı!</h2>
+        <p id="res-name" style="font-size:1.1rem;"></p>
+        <div class="score-circle" id="res-score">0 / 20</div>
+        <p id="res-status" style="color:var(--muted);">Nəticəniz bazaya uğurla qeyd edildi.</p>
+        <button class="secondary" onclick="resetForNewStudent()">Yeni Tələbə Üçün Sıfırla</button>
+    </div>
+
+    <!-- ADMIN PANELİ -->
+    <div id="admin-screen" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>Admin Paneli - İmtahan Nəticələri</h3>
+            <button class="secondary" onclick="closeAdmin()">Geri Qayıt</button>
+        </div>
+        <div id="admin-auth">
+            <input type="password" id="admin-pass" placeholder="Admin şifrəsini daxil edin">
+            <button onclick="loginAdmin()">Daxil Ol</button>
+        </div>
+        <div id="admin-data" class="hidden">
+            <div style="margin: 15px 0; display:flex; gap:10px;">
+                <button onclick="loadResults()">Yenilə</button>
+                <button class="danger" onclick="clearAllResults()">Bütün Nəticələri Sil</button>
+            </div>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ad Soyad</th>
+                            <th>Qrup / Fənn</th>
+                            <th>Düzgün</th>
+                            <th>Səhv</th>
+                            <th>Faiz</th>
+                            <th>Tarix</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Firebase SDK -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // BURAYA YENİ FIREBASE PROJENİN BİLGİLERİNİ YAPIŞTIR
+    const firebaseConfig = {
+apiKey: "AIzaSyAg2i2nounPxxyWYWl-0vlCgofcdonlOx4",
+  authDomain: "english-d8418.firebaseapp.com",
+  databaseURL: "https://english-d8418-default-rtdb.firebaseio.com",
+  projectId: "english-d8418",
+  storageBucket: "english-d8418.firebasestorage.app",
+  messagingSenderId: "491050277999",
+  appId: "1:491050277999:web:5fc5f56dad48b209c4419a",
+  measurementId: "G-FD0Q7N7JJC"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const resultsRef = ref(db, 'english_a2_results');
+
+    // ADMIN ŞİFRƏSİ
+    const ADMIN_PASSWORD = "admin123";
+
+    // 20 SUAL (ORİJİNAL MƏTN VƏ CAVABLAR)
+    const rawQuestions = [
+        // SECTION I
+        { id: 1, section: "SECTION I: Internal and External Computer Devices", q: "Inside the computer case, there is a small chip that acts as the 'brain' of the computer, calculates data, and runs all programs. What is this internal component called?", options: ["CPU (Central Processing Unit)", "Monitor", "Keyboard", "USB Flash Drive"], correct: 0 },
+        { id: 2, section: "SECTION I: Internal and External Computer Devices", q: "All internal parts of a computer—such as the processor, memory sticks, and graphics card—are connected to one large main circuit board inside the case. What is its name?", options: ["Motherboard", "Hard Disk", "Printer", "Scanner"], correct: 0 },
+        { id: 3, section: "SECTION I: Internal and External Computer Devices", q: "When you want to type letters, numbers, and commands into a computer from the outside, which external input device do you use?", options: ["Keyboard", "Speaker", "Projector", "Power Supply"], correct: 0 },
+        { id: 4, section: "SECTION I: Internal and External Computer Devices", q: "Which external output device looks like a television screen and shows you pictures, videos, text, and everything you are doing on the computer?", options: ["Monitor", "Mouse", "Microphone", "Processor"], correct: 0 },
+        { id: 5, section: "SECTION I: Internal and External Computer Devices", q: "Inside the computer, the processor gets very hot when working fast. Which internal device sits on top of the processor to blow air and keep it cool?", options: ["Cooling fan (Cooler)", "Sound card", "Optical drive", "Webcam"], correct: 0 },
+        { id: 6, section: "SECTION I: Internal and External Computer Devices", q: "Which external device do you move on the desk with your hand to point at icons, click buttons, and select files on the screen?", options: ["Mouse", "Printer", "Router", "RAM module"], correct: 0 },
+        { id: 7, section: "SECTION I: Internal and External Computer Devices", q: "If you have a paper document or a photo on your desk and you want to put a digital copy of it into your computer, which external input device should you use?", options: ["Scanner", "Headphones", "Monitor", "Graphics card"], correct: 0 },
+        { id: 8, section: "SECTION I: Internal and External Computer Devices", q: "Which internal component changes electricity from the wall outlet into the right power that all the parts inside the computer case need to work?", options: ["Power Supply Unit (PSU)", "Hard Drive", "Motherboard", "Network cable"], correct: 0 },
+        // SECTION II
+        { id: 9, section: "SECTION II: Internal and External Memory", q: "Which type of fast internal memory holds the programs and files you are using right now, but loses all data when you turn off the computer?", options: ["RAM (Random Access Memory)", "USB Flash Drive", "DVD Disc", "External Hard Drive"], correct: 0 },
+        { id: 10, section: "SECTION II: Internal and External Memory", q: "Inside a computer, there is a permanent internal memory chip that stores the startup instructions (BIOS) and cannot be easily changed or erased when power is off. What is it?", options: ["ROM (Read-Only Memory)", "Cache memory", "Memory card", "Mouse pad"], correct: 0 },
+        { id: 11, section: "SECTION II: Internal and External Memory", q: "Which modern internal storage device has no moving parts, reads and writes files very quickly, and saves your operating system and personal data permanently?", options: ["SSD (Solid State Drive)", "RAM stick", "Monitor", "Keyboard"], correct: 0 },
+        { id: 12, section: "SECTION II: Internal and External Memory", q: "Which small, portable external memory device can you put in your pocket and plug into any computer's USB port to carry your files with you?", options: ["USB Flash Drive", "Motherboard", "CPU", "Power Supply"], correct: 0 },
+        { id: 13, section: "SECTION II: Internal and External Memory", q: "What is the name of the traditional internal storage drive that uses spinning magnetic disks inside the computer to store large amounts of files, movies, and games?", options: ["HDD (Hard Disk Drive)", "RAM", "Printer", "Microphone"], correct: 0 },
+        { id: 14, section: "SECTION II: Internal and External Memory", q: "Digital cameras and smartphones often use a tiny, flat external memory card to store hundreds of photos and videos. What is this storage card commonly called?", options: ["SD Card (Memory Card)", "Graphics Card", "Sound Card", "SIM Pin"], correct: 0 },
+        { id: 15, section: "SECTION II: Internal and External Memory", q: "Which round, flat external optical disc can store around 700 MB of music or data and is read by a laser inside a disc drive?", options: ["CD (Compact Disc)", "SSD", "CPU", "RAM"], correct: 0 },
+        // SECTION III
+        { id: 16, section: "SECTION III: Number Systems", q: "Computers do not understand human words directly; they use a special number system that has only two digits: 0 and 1. What is this system called?", options: ["Binary system (Base-2)", "Decimal system (Base-10)", "Octal system (Base-8)", "Hexadecimal system (Base-16)"], correct: 0 },
+        { id: 17, section: "SECTION III: Number Systems", q: "In everyday life, humans count money, age, and objects using ten digits from 0 to 9. What is the name of this standard base-10 number system?", options: ["Decimal system", "Binary system", "Octal system", "Hexadecimal system"], correct: 0 },
+        { id: 18, section: "SECTION III: Number Systems", q: "In the binary number system, a single digit (either 0 or 1) is the smallest unit of digital information in a computer. What is this unit called?", options: ["Bit", "Byte", "Kilobyte", "Megabyte"], correct: 0 },
+        { id: 19, section: "SECTION III: Number Systems", q: "If you write the decimal number 5 in the binary number system (using only 0s and 1s), what does it look like?", options: ["101", "100", "111", "10"], correct: 0 },
+        { id: 20, section: "SECTION III: Number Systems", q: "Which number system uses 16 symbols—the numbers 0 to 9 and the letters A, B, C, D, E, F—and is often used by computer administrators for MAC addresses and color codes?", options: ["Hexadecimal system (Base-16)", "Binary system (Base-2)", "Decimal system (Base-10)", "Octal system (Base-8)"], correct: 0 }
+    ];
+
+    const STORAGE_KEY = "eng_a2_exam_state_v1";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || null;
+
+    function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    window.startExam = function() {
+        const nameInput = document.getElementById("student-name").value.trim();
+        if (!nameInput) {
+            alert("Zəhmət olmasa ad və soyadınızı daxil edin!");
+            return;
+        }
+        // Şıkları her öğrenci için karıştır ama doğru cevabın orijinal indeksini takip et
+        const preparedQuestions = rawQuestions.map(item => {
+            const indexedOpts = item.options.map((text, idx) => ({ text, isCorrect: idx === item.correct }));
+            return {
+                id: item.id,
+                section: item.section,
+                q: item.q,
+                options: shuffleArray(indexedOpts)
+            };
+        });
+
+        state = {
+            studentName: nameInput,
+            questions: preparedQuestions,
+            answers: {},
+            submitted: false
+        };
+        saveState();
+        renderExam();
+    };
+
+    function renderExam() {
+        document.getElementById("start-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.add("hidden");
+        document.getElementById("exam-screen").classList.remove("hidden");
+        document.getElementById("display-student").innerText = "Tələbə: " + state.studentName;
+
+        const container = document.getElementById("questions-container");
+        container.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+
+        state.questions.forEach((item, qIdx) => {
+            const card = document.createElement("div");
+            card.className = "question-card";
+            let optionsHtml = "";
+            item.options.forEach((opt, optIdx) => {
+                const checked = state.answers[item.id] === optIdx ? "checked" : "";
+                optionsHtml += `
+                    <label class="option-label">
+                        <input type="radio" name="q_${item.id}" value="${optIdx}" ${checked} onchange="selectAnswer(${item.id}, ${optIdx})">
+                        <span><strong>${letters[optIdx]})</strong> ${opt.text}</span>
+                    </label>
+                `;
+            });
+            card.innerHTML = `
+                <span class="section-tag">${item.section}</span>
+                <div class="q-title">${qIdx + 1}. ${item.q}</div>
+                ${optionsHtml}
+            `;
+            container.appendChild(card);
+        });
+        updateProgress();
+    }
+
+    window.selectAnswer = function(qId, optIdx) {
+        state.answers[qId] = optIdx;
+        saveState();
+        updateProgress();
+    };
+
+    function updateProgress() {
+        const count = Object.keys(state.answers).length;
+        document.getElementById("progress-text").innerText = `Cavablandırılıb: ${count} / ${state.questions.length}`;
+    }
+
+    window.submitExam = async function() {
+        const answeredCount = Object.keys(state.answers).length;
+        if (answeredCount < state.questions.length) {
+            if (!confirm(`${state.questions.length - answeredCount} sual boş qalıb. Yenə də bitirmək istəyirsiniz?`)) return;
+        }
+
+        let correctCount = 0;
+        state.questions.forEach(item => {
+            const chosenIdx = state.answers[item.id];
+            if (chosenIdx !== undefined && item.options[chosenIdx].isCorrect) {
+                correctCount++;
+            }
+        });
+
+        const wrongCount = state.questions.length - correctCount;
+        const percent = Math.round((correctCount / state.questions.length) * 100);
+
+        const payload = {
+            name: state.studentName,
+            group: "Kompüter İnzibatçısı",
+            subject: "İngilis Dili",
+            correct: correctCount,
+            wrong: wrongCount,
+            total: state.questions.length,
+            percent: percent,
+            timestamp: new Date().toLocaleString("az-AZ")
+        };
+
+        try {
+            await push(resultsRef, payload);
+        } catch (err) {
+            console.error("Firebase xətası:", err);
+            alert("Nəticə ekranda göstərilir, lakin Firebase bağlantısını yoxlayın.");
+        }
+
+        state.submitted = true;
+        state.lastResult = payload;
+        saveState();
+        showResult(payload);
+    };
+
+    function showResult(res) {
+        document.getElementById("start-screen").classList.add("hidden");
+        document.getElementById("exam-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.remove("hidden");
+        document.getElementById("res-name").innerText = `${res.name} (${res.group} - ${res.subject})`;
+        document.getElementById("res-score").innerText = `${res.correct} / ${res.total} (${res.percent}%)`;
+    }
+
+    window.resetForNewStudent = function() {
+        localStorage.removeItem(STORAGE_KEY);
+        state = null;
+        document.getElementById("student-name").value = "";
+        document.getElementById("result-screen").classList.add("hidden");
+        document.getElementById("start-screen").classList.remove("hidden");
+    };
+
+    // ADMIN FUNKSİYALARI
+    window.toggleAdminLogin = function() {
+        document.getElementById("start-screen").classList.add("hidden");
+        document.getElementById("exam-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.add("hidden");
+        document.getElementById("admin-screen").classList.remove("hidden");
+    };
+
+    window.closeAdmin = function() {
+        document.getElementById("admin-screen").classList.add("hidden");
+        if (state && state.submitted) showResult(state.lastResult);
+        else if (state) renderExam();
+        else document.getElementById("start-screen").classList.remove("hidden");
+    };
+
+    window.loginAdmin = function() {
+        const pass = document.getElementById("admin-pass").value;
+        if (pass === ADMIN_PASSWORD) {
+            document.getElementById("admin-auth").classList.add("hidden");
+            document.getElementById("admin-data").classList.remove("hidden");
+            loadResults();
+        } else {
+            alert("Yanlış şifrə!");
+        }
+    };
+
+    window.loadResults = function() {
+        onValue(resultsRef, (snapshot) => {
+            const tbody = document.getElementById("results-tbody");
+            tbody.innerHTML = "";
+            const data = snapshot.val();
+            if (!data) {
+                tbody.innerHTML = "<tr><td colspan='6' style='text-align:center;'>Hələ nəticə yoxdur.</td></tr>";
+                return;
+            }
+            Object.values(data).reverse().forEach(row => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${row.name}</td>
+                        <td>${row.group} / ${row.subject}</td>
+                        <td style="color:#10b981; font-weight:bold;">${row.correct}</td>
+                        <td style="color:#ef4444;">${row.wrong}</td>
+                        <td>${row.percent}%</td>
+                        <td>${row.timestamp}</td>
+                    </tr>
+                `;
+            });
+        });
+    };
+
+    window.clearAllResults = async function() {
+        if (confirm("Bütün tələbə nəticələrini silmək istədiyinizə əminsiniz?")) {
+            await remove(resultsRef);
+        }
+    };
+
+    // Səhifə yenilənəndə əvvəlki vəziyyəti bərpa et
+    if (state) {
+        if (state.submitted && state.lastResult) showResult(state.lastResult);
+        else renderExam();
+    }
+</script>
+</body>
+</html>
