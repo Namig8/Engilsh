@@ -29,9 +29,9 @@
         }
         .container {
             width: 100%;
-            max-width: 850px;
+            max-width: 880px;
             background: var(--card);
-            padding: 30px;
+            padding: 28px;
             border-radius: 14px;
             border: 1px solid var(--border);
             box-shadow: 0 10px 25px rgba(0,0,0,0.4);
@@ -80,9 +80,9 @@
             background: var(--primary);
             color: white;
             border: none;
-            padding: 12px 20px;
+            padding: 10px 18px;
             border-radius: 8px;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 600;
             cursor: pointer;
             transition: 0.2s;
@@ -91,6 +91,7 @@
         button.secondary { background: #334155; }
         button.secondary:hover { background: #475569; }
         button.danger { background: var(--danger); }
+        button.sm { padding: 6px 12px; font-size: 0.85rem; }
         .sticky-bar {
             position: sticky;
             top: 10px;
@@ -112,13 +113,15 @@
             border: 1px solid var(--border);
             padding: 20px;
             border-radius: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
-        .question-card.answered {
-            border-left: 4px solid var(--success);
-        }
+        .question-card.answered { border-left: 4px solid var(--primary); }
+        .question-card.res-correct { border-left: 5px solid var(--success); background: rgba(16, 185, 129, 0.06); }
+        .question-card.res-wrong { border-left: 5px solid var(--danger); background: rgba(239, 68, 68, 0.07); }
+        .question-card.res-empty { border-left: 5px solid var(--warning); background: rgba(245, 158, 11, 0.06); }
+
         .section-tag {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: #38bdf8;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -152,15 +155,54 @@
             text-align: left;
         }
         th { background: #0f172a; }
-        .result-box {
+        .result-summary {
             text-align: center;
-            padding: 30px 20px;
+            background: #0f172a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px 20px;
+            margin-bottom: 24px;
         }
         .score-circle {
-            font-size: 2.5rem;
+            font-size: 2.3rem;
             font-weight: bold;
             color: var(--success);
-            margin: 15px 0;
+            margin: 10px 0;
+        }
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 12px 0;
+        }
+        .stat-chip {
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .review-ans {
+            margin-top: 8px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            line-height: 1.45;
+        }
+        .ans-user-wrong {
+            background: rgba(239, 68, 68, 0.16);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            color: #fca5a5;
+        }
+        .ans-user-empty {
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            color: #fcd34d;
+        }
+        .ans-correct {
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            color: #6ee7b7;
         }
         .admin-link {
             font-size: 0.85rem;
@@ -215,18 +257,28 @@
         <button id="submit-btn" onclick="submitExam()" style="width:100%; padding:15px; font-size:1.1rem; background:var(--success);">İmtahanı Bitir və Göndər</button>
     </div>
 
-    <!-- NƏTİCƏ EKRANI -->
-    <div id="result-screen" class="hidden result-box">
-        <h2>İmtahan Tamamlandı!</h2>
-        <p id="res-name" style="font-size:1.1rem;"></p>
-        <div class="score-circle" id="res-score">0 / 20</div>
-        <p id="res-status" style="color:var(--muted);">Nəticəniz bazaya uğurla qeyd edildi.</p>
-        <button class="secondary" onclick="resetForNewStudent()">Yeni Tələbə Üçün Sıfırla</button>
+    <!-- NƏTİCƏ VƏ TƏHLİL EKRANI -->
+    <div id="result-screen" class="hidden">
+        <div class="result-summary">
+            <h2>İmtahan Nəticəniz</h2>
+            <p id="res-name" style="font-size:1.1rem; color:#60a5fa; font-weight:600;"></p>
+            <div class="score-circle" id="res-score">0 / 20</div>
+            <div class="stats-row">
+                <span class="stat-chip ans-correct" id="res-correct-badge">✓ Düzgün: 0</span>
+                <span class="stat-chip ans-user-wrong" id="res-wrong-badge">✗ Səhv: 0</span>
+                <span class="stat-chip ans-user-empty" id="res-empty-badge">! Boş: 0</span>
+            </div>
+            <p id="res-status" style="color:var(--muted); margin-bottom:16px;">Nəticəniz bazaya uğurla qeyd edildi. Aşağıda bütün sualların təhlilini görə bilərsiniz.</p>
+            <button class="secondary" onclick="resetForNewStudent()">Yeni Tələbə Üçün Sıfırla</button>
+        </div>
+
+        <h3 style="margin-bottom:14px;">Suallar üzrə Ətraflı Təhlil</h3>
+        <div id="review-container"></div>
     </div>
 
     <!-- ADMIN PANELİ -->
     <div id="admin-screen" class="hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
             <h3>Admin Paneli - İmtahan Nəticələri</h3>
             <button class="secondary" onclick="closeAdmin()">Geri Qayıt</button>
         </div>
@@ -244,15 +296,24 @@
                     <thead>
                         <tr>
                             <th>Ad Soyad</th>
-                            <th>Qrup / Fənn</th>
                             <th>Düzgün</th>
                             <th>Səhv</th>
                             <th>Faiz</th>
                             <th>Tarix</th>
+                            <th>Təhlil</th>
                         </tr>
                     </thead>
                     <tbody id="results-tbody"></tbody>
                 </table>
+            </div>
+
+            <!-- Seçilmiş tələbənin admin təhlili -->
+            <div id="admin-detail-box" class="hidden" style="margin-top:25px; border-top:1px solid var(--border); padding-top:20px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <h4 id="admin-detail-title" style="margin:0; color:#60a5fa;"></h4>
+                    <button class="secondary sm" onclick="document.getElementById('admin-detail-box').classList.add('hidden')">Bağla</button>
+                </div>
+                <div id="admin-detail-list"></div>
             </div>
         </div>
     </div>
@@ -283,7 +344,7 @@
             try { getAnalytics(app); } catch (e) {}
         }
         db = getDatabase(app);
-        resultsRef = ref(db, "english_a2_results");
+        resultsRef = ref(db, "exam_results");
     } catch (e) {
         console.error("Firebase init xətası:", e);
     }
@@ -313,7 +374,7 @@
         { id: 20, section: "SECTION III: Number Systems", q: "Which number system uses 16 symbols—the numbers 0 to 9 and the letters A, B, C, D, E, F—and is often used by computer administrators for MAC addresses and color codes?", options: ["Hexadecimal system (Base-16)", "Binary system (Base-2)", "Decimal system (Base-10)", "Octal system (Base-8)"], correct: 0 }
     ];
 
-    const STORAGE_KEY = "eng_a2_exam_state_v2";
+    const STORAGE_KEY = "eng_a2_exam_state_v3";
     let state = null;
     try {
         state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || null;
@@ -373,7 +434,7 @@
             await set(ref(db, "active_sessions/" + state.sessionKey), state);
             setSyncBadge("online", "● Avtomatik Yadda Saxlanıldı");
         } catch (e) {
-            setSyncBadge("offline", "● Lokal Yaddaş Aktiv");
+            setSyncBadge("online", "● Lokal Yaddaş Aktiv");
         }
     }
 
@@ -405,9 +466,7 @@
                         return;
                     }
                 }
-            } catch (err) {
-                console.warn("Bulud yoxlaması keçildi:", err);
-            }
+            } catch (err) {}
         }
 
         const preparedQuestions = rawQuestions.map(item => {
@@ -513,7 +572,7 @@
 
     window.submitExam = async function() {
         if (!db) {
-            alert("Firebase bağlantısı qurulmayıb. Konfiqurasiyanı yoxlayın.");
+            alert("Firebase bağlantısı qurulmayıb.");
             return;
         }
         if (!navigator.onLine) {
@@ -527,14 +586,40 @@
         }
 
         let correctCount = 0;
-        state.questions.forEach(item => {
+        let wrongCount = 0;
+        let emptyCount = 0;
+        const details = [];
+
+        state.questions.forEach((item, idx) => {
             const chosenIdx = state.answers[item.id];
-            if (chosenIdx !== undefined && item.options[chosenIdx] && item.options[chosenIdx].isCorrect) {
-                correctCount++;
+            const correctOpt = item.options.find(o => o.isCorrect);
+            const correctText = correctOpt ? correctOpt.text : "";
+
+            if (chosenIdx === undefined) {
+                emptyCount++;
+                details.push({
+                    num: idx + 1,
+                    question: item.q,
+                    selected: "Cavablandırılmayıb",
+                    correctAnswer: correctText,
+                    status: "empty"
+                });
+            } else {
+                const chosenOpt = item.options[chosenIdx];
+                const isRight = chosenOpt && chosenOpt.isCorrect;
+                if (isRight) correctCount++;
+                else wrongCount++;
+
+                details.push({
+                    num: idx + 1,
+                    question: item.q,
+                    selected: chosenOpt ? chosenOpt.text : "",
+                    correctAnswer: correctText,
+                    status: isRight ? "correct" : "wrong"
+                });
             }
         });
 
-        const wrongCount = state.questions.length - correctCount;
         const percent = Math.round((correctCount / state.questions.length) * 100);
 
         const payload = {
@@ -543,15 +628,17 @@
             subject: "İngilis Dili",
             correct: correctCount,
             wrong: wrongCount,
+            empty: emptyCount,
             total: state.questions.length,
             percent: percent,
+            details: details,
             timestamp: new Date().toLocaleString("az-AZ")
         };
 
         try {
             await push(resultsRef, payload);
             if (state.sessionKey) {
-                await remove(ref(db, "active_sessions/" + state.sessionKey));
+                try { await remove(ref(db, "active_sessions/" + state.sessionKey)); } catch (e) {}
             }
         } catch (err) {
             console.error("Firebase göndərmə xətası:", err);
@@ -563,15 +650,64 @@
         state.lastResult = payload;
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         showResult(payload);
+        window.scrollTo({ top: 0, behavior: "smooth" });
     };
+
+    function renderReviewList(details, targetElementId) {
+        const container = document.getElementById(targetElementId);
+        container.innerHTML = "";
+        if (!Array.isArray(details)) return;
+
+        details.forEach(item => {
+            const card = document.createElement("div");
+            if (item.status === "correct") {
+                card.className = "question-card res-correct";
+                card.innerHTML = `
+                    <div class="q-title">${item.num}. ${item.question}</div>
+                    <div class="review-ans ans-correct">
+                        <strong>✓ Sizin cavabınız (Düzgün):</strong> ${item.selected}
+                    </div>
+                `;
+            } else if (item.status === "wrong") {
+                card.className = "question-card res-wrong";
+                card.innerHTML = `
+                    <div class="q-title">${item.num}. ${item.question}</div>
+                    <div class="review-ans ans-user-wrong">
+                        <strong>✗ Sizin seçdiyiniz (Səhv):</strong> <s>${item.selected}</s>
+                    </div>
+                    <div class="review-ans ans-correct">
+                        <strong>✓ Düzgün cavab:</strong> ${item.correctAnswer}
+                    </div>
+                `;
+            } else {
+                card.className = "question-card res-empty";
+                card.innerHTML = `
+                    <div class="q-title">${item.num}. ${item.question}</div>
+                    <div class="review-ans ans-user-empty">
+                        <strong>! Status:</strong> Cavablandırılmayıb (Boş)
+                    </div>
+                    <div class="review-ans ans-correct">
+                        <strong>✓ Düzgün cavab:</strong> ${item.correctAnswer}
+                    </div>
+                `;
+            }
+            container.appendChild(card);
+        });
+    }
 
     function showResult(res) {
         document.getElementById("start-screen").classList.add("hidden");
         document.getElementById("exam-screen").classList.add("hidden");
         document.getElementById("admin-screen").classList.add("hidden");
         document.getElementById("result-screen").classList.remove("hidden");
-        document.getElementById("res-name").innerText = `${res.name} (${res.group} - ${res.subject})`;
+
+        document.getElementById("res-name").innerText = `${res.name} — ${res.group} (${res.subject})`;
         document.getElementById("res-score").innerText = `${res.correct} / ${res.total} (${res.percent}%)`;
+        document.getElementById("res-correct-badge").innerText = `✓ Düzgün: ${res.correct}`;
+        document.getElementById("res-wrong-badge").innerText = `✗ Səhv: ${res.wrong}`;
+        document.getElementById("res-empty-badge").innerText = `! Boş: ${res.empty || 0}`;
+
+        renderReviewList(res.details, "review-container");
     }
 
     window.resetForNewStudent = function() {
@@ -581,6 +717,9 @@
         document.getElementById("result-screen").classList.add("hidden");
         document.getElementById("start-screen").classList.remove("hidden");
     };
+
+    // ADMIN FUNKSİYALARI
+    let cachedAdminRows = [];
 
     window.toggleAdminLogin = function() {
         document.getElementById("start-screen").classList.add("hidden");
@@ -617,29 +756,41 @@
                 tbody.innerHTML = "<tr><td colspan='6' style='text-align:center;'>Hələ nəticə yoxdur.</td></tr>";
                 return;
             }
-            Object.values(data).reverse().forEach(row => {
+            cachedAdminRows = Object.values(data).reverse();
+            cachedAdminRows.forEach((row, index) => {
                 tbody.innerHTML += `
                     <tr>
-                        <td>${row.name || ""}</td>
-                        <td>${row.group || ""} / ${row.subject || ""}</td>
+                        <td><strong>${row.name || ""}</strong></td>
                         <td style="color:#10b981; font-weight:bold;">${row.correct ?? 0}</td>
                         <td style="color:#ef4444;">${row.wrong ?? 0}</td>
                         <td>${row.percent ?? 0}%</td>
                         <td>${row.timestamp || ""}</td>
+                        <td><button class="sm" onclick="showAdminStudentDetail(${index})">Ətraflı Bax</button></td>
                     </tr>
                 `;
             });
         }, (err) => {
-            console.error("Admin oxuma xətası:", err);
             document.getElementById("results-tbody").innerHTML =
-                `<tr><td colspan='6' style='color:#f87171; text-align:center;'>Baza oxuma xətası: ${err.message}</td></tr>`;
+                `<tr><td colspan='6' style='color:#f87171; text-align:center;'>Baza xətası: ${err.message}</td></tr>`;
         });
+    };
+
+    window.showAdminStudentDetail = function(idx) {
+        const row = cachedAdminRows[idx];
+        if (!row) return;
+        const box = document.getElementById("admin-detail-box");
+        document.getElementById("admin-detail-title").innerText =
+            `${row.name} — Düzgün: ${row.correct}, Səhv: ${row.wrong} (${row.percent}%)`;
+        renderReviewList(row.details || [], "admin-detail-list");
+        box.classList.remove("hidden");
+        box.scrollIntoView({ behavior: "smooth" });
     };
 
     window.clearAllResults = async function() {
         if (!resultsRef) return;
         if (confirm("Bütün tələbə nəticələrini silmək istədiyinizə əminsiniz?")) {
             await remove(resultsRef);
+            document.getElementById("admin-detail-box").classList.add("hidden");
         }
     };
 
