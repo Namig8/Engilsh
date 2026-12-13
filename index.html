@@ -13,6 +13,7 @@
             --primary: #3b82f6;
             --primary-hover: #2563eb;
             --success: #10b981;
+            --warning: #f59e0b;
             --danger: #ef4444;
             --border: #334155;
         }
@@ -53,7 +54,18 @@
             border-radius: 20px;
             font-size: 0.85rem;
             font-weight: 600;
+            display: inline-block;
+            margin-right: 6px;
         }
+        .status-pill {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .online { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .offline { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+        .saving { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
         input[type="text"], input[type="password"] {
             width: 100%;
             padding: 12px 15px;
@@ -79,12 +91,31 @@
         button.secondary { background: #334155; }
         button.secondary:hover { background: #475569; }
         button.danger { background: var(--danger); }
+        .sticky-bar {
+            position: sticky;
+            top: 10px;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            backdrop-filter: blur(6px);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
         .question-card {
             background: #0f172a;
             border: 1px solid var(--border);
             padding: 20px;
             border-radius: 10px;
             margin-bottom: 20px;
+        }
+        .question-card.answered {
+            border-left: 4px solid var(--success);
         }
         .section-tag {
             font-size: 0.8rem;
@@ -137,6 +168,15 @@
             cursor: pointer;
             text-decoration: underline;
         }
+        .alert-banner {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid var(--success);
+            color: #6ee7b7;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
     </style>
 </head>
 <body>
@@ -147,23 +187,29 @@
             <span class="badge">Qrup: Kompüter İnzibatçısı</span>
             <span class="badge">Fənn: İngilis Dili (A2)</span>
         </div>
-        <span class="admin-link" onclick="toggleAdminLogin()">Admin Paneli</span>
+        <div style="display:flex; align-items:center; gap:12px;">
+            <span id="sync-status" class="status-pill online">● Yaddaş Aktiv</span>
+            <span class="admin-link" onclick="toggleAdminLogin()">Admin Paneli</span>
+        </div>
     </div>
 
     <!-- GİRİŞ EKRANI -->
     <div id="start-screen">
         <h2>Computer Hardware, Memory & Number Systems Test</h2>
-        <p style="color: var(--muted);">İmtahan 20 sualdan ibarətdir. Səhifəni yeniləsəniz belə cavablarınız yaddaşda qalacaq. Başlamaq üçün ad və soyadınızı daxil edin.</p>
+        <p style="color: var(--muted);">İmtahan 20 sualdan ibarətdir. İşıq sönsə, internet kəsilsə və ya səhifədən çıxsanız belə, eyni ad və soyadla daxil olduqda qaldığınız yerdən avtomatik davam edəcəksiniz.</p>
         <label>Ad və Soyad:</label>
         <input type="text" id="student-name" placeholder="Məsələn: Əli Məmmədov">
-        <button onclick="startExam()">İmtahana Başla</button>
+        <button id="start-btn" onclick="startOrResumeExam()">İmtahana Başla / Davam Et</button>
     </div>
 
     <!-- İMTAHAN EKRANI -->
     <div id="exam-screen" class="hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+        <div id="resume-notice" class="alert-banner hidden">
+            ✓ Yarım qalmış imtahan sessiyanız bərpa edildi. Qaldığınız yerdən davam edə bilərsiniz.
+        </div>
+        <div class="sticky-bar">
             <span id="display-student" style="font-weight:600; color:#60a5fa;"></span>
-            <span id="progress-text" style="color:var(--muted);">Cavablandırılıb: 0 / 20</span>
+            <span id="progress-text" style="font-weight:600;">Cavablandırılıb: 0 / 20</span>
         </div>
         <div id="questions-container"></div>
         <button onclick="submitExam()" style="width:100%; padding:15px; font-size:1.1rem; background:var(--success);">İmtahanı Bitir və Göndər</button>
@@ -189,9 +235,9 @@
             <button onclick="loginAdmin()">Daxil Ol</button>
         </div>
         <div id="admin-data" class="hidden">
-            <div style="margin: 15px 0; display:flex; gap:10px;">
+            <div style="margin: 15px 0; display:flex; gap:10px; flex-wrap:wrap;">
                 <button onclick="loadResults()">Yenilə</button>
-                <button class="danger" onclick="clearAllResults()">Bütün Nəticələri Sil</button>
+                <button class="danger" onclick="clearAllResults()">Tamamlanmış Nəticələri Sil</button>
             </div>
             <div style="overflow-x:auto;">
                 <table>
@@ -215,11 +261,11 @@
 <!-- Firebase SDK -->
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, set, get, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     // BURAYA YENİ FIREBASE PROJENİN BİLGİLERİNİ YAPIŞTIR
     const firebaseConfig = {
-apiKey: "AIzaSyAg2i2nounPxxyWYWl-0vlCgofcdonlOx4",
+        apiKey: "AIzaSyAg2i2nounPxxyWYWl-0vlCgofcdonlOx4",
   authDomain: "english-d8418.firebaseapp.com",
   databaseURL: "https://english-d8418-default-rtdb.firebaseio.com",
   projectId: "english-d8418",
@@ -234,11 +280,10 @@ apiKey: "AIzaSyAg2i2nounPxxyWYWl-0vlCgofcdonlOx4",
     const resultsRef = ref(db, 'english_a2_results');
 
     // ADMIN ŞİFRƏSİ
-    const ADMIN_PASSWORD = "admin123";
+    const ADMIN_PASSWORD = "Namiq62647)";
 
     // 20 SUAL (ORİJİNAL MƏTN VƏ CAVABLAR)
     const rawQuestions = [
-        // SECTION I
         { id: 1, section: "SECTION I: Internal and External Computer Devices", q: "Inside the computer case, there is a small chip that acts as the 'brain' of the computer, calculates data, and runs all programs. What is this internal component called?", options: ["CPU (Central Processing Unit)", "Monitor", "Keyboard", "USB Flash Drive"], correct: 0 },
         { id: 2, section: "SECTION I: Internal and External Computer Devices", q: "All internal parts of a computer—such as the processor, memory sticks, and graphics card—are connected to one large main circuit board inside the case. What is its name?", options: ["Motherboard", "Hard Disk", "Printer", "Scanner"], correct: 0 },
         { id: 3, section: "SECTION I: Internal and External Computer Devices", q: "When you want to type letters, numbers, and commands into a computer from the outside, which external input device do you use?", options: ["Keyboard", "Speaker", "Projector", "Power Supply"], correct: 0 },
@@ -247,7 +292,6 @@ apiKey: "AIzaSyAg2i2nounPxxyWYWl-0vlCgofcdonlOx4",
         { id: 6, section: "SECTION I: Internal and External Computer Devices", q: "Which external device do you move on the desk with your hand to point at icons, click buttons, and select files on the screen?", options: ["Mouse", "Printer", "Router", "RAM module"], correct: 0 },
         { id: 7, section: "SECTION I: Internal and External Computer Devices", q: "If you have a paper document or a photo on your desk and you want to put a digital copy of it into your computer, which external input device should you use?", options: ["Scanner", "Headphones", "Monitor", "Graphics card"], correct: 0 },
         { id: 8, section: "SECTION I: Internal and External Computer Devices", q: "Which internal component changes electricity from the wall outlet into the right power that all the parts inside the computer case need to work?", options: ["Power Supply Unit (PSU)", "Hard Drive", "Motherboard", "Network cable"], correct: 0 },
-        // SECTION II
         { id: 9, section: "SECTION II: Internal and External Memory", q: "Which type of fast internal memory holds the programs and files you are using right now, but loses all data when you turn off the computer?", options: ["RAM (Random Access Memory)", "USB Flash Drive", "DVD Disc", "External Hard Drive"], correct: 0 },
         { id: 10, section: "SECTION II: Internal and External Memory", q: "Inside a computer, there is a permanent internal memory chip that stores the startup instructions (BIOS) and cannot be easily changed or erased when power is off. What is it?", options: ["ROM (Read-Only Memory)", "Cache memory", "Memory card", "Mouse pad"], correct: 0 },
         { id: 11, section: "SECTION II: Internal and External Memory", q: "Which modern internal storage device has no moving parts, reads and writes files very quickly, and saves your operating system and personal data permanently?", options: ["SSD (Solid State Drive)", "RAM stick", "Monitor", "Keyboard"], correct: 0 },
@@ -255,7 +299,6 @@ apiKey: "AIzaSyAg2i2nounPxxyWYWl-0vlCgofcdonlOx4",
         { id: 13, section: "SECTION II: Internal and External Memory", q: "What is the name of the traditional internal storage drive that uses spinning magnetic disks inside the computer to store large amounts of files, movies, and games?", options: ["HDD (Hard Disk Drive)", "RAM", "Printer", "Microphone"], correct: 0 },
         { id: 14, section: "SECTION II: Internal and External Memory", q: "Digital cameras and smartphones often use a tiny, flat external memory card to store hundreds of photos and videos. What is this storage card commonly called?", options: ["SD Card (Memory Card)", "Graphics Card", "Sound Card", "SIM Pin"], correct: 0 },
         { id: 15, section: "SECTION II: Internal and External Memory", q: "Which round, flat external optical disc can store around 700 MB of music or data and is read by a laser inside a disc drive?", options: ["CD (Compact Disc)", "SSD", "CPU", "RAM"], correct: 0 },
-        // SECTION III
         { id: 16, section: "SECTION III: Number Systems", q: "Computers do not understand human words directly; they use a special number system that has only two digits: 0 and 1. What is this system called?", options: ["Binary system (Base-2)", "Decimal system (Base-10)", "Octal system (Base-8)", "Hexadecimal system (Base-16)"], correct: 0 },
         { id: 17, section: "SECTION III: Number Systems", q: "In everyday life, humans count money, age, and objects using ten digits from 0 to 9. What is the name of this standard base-10 number system?", options: ["Decimal system", "Binary system", "Octal system", "Hexadecimal system"], correct: 0 },
         { id: 18, section: "SECTION III: Number Systems", q: "In the binary number system, a single digit (either 0 or 1) is the smallest unit of digital information in a computer. What is this unit called?", options: ["Bit", "Byte", "Kilobyte", "Megabyte"], correct: 0 },
@@ -263,8 +306,31 @@ apiKey: "AIzaSyAg2i2nounPxxyWYWl-0vlCgofcdonlOx4",
         { id: 20, section: "SECTION III: Number Systems", q: "Which number system uses 16 symbols—the numbers 0 to 9 and the letters A, B, C, D, E, F—and is often used by computer administrators for MAC addresses and color codes?", options: ["Hexadecimal system (Base-16)", "Binary system (Base-2)", "Decimal system (Base-10)", "Octal system (Base-8)"], correct: 0 }
     ];
 
-    const STORAGE_KEY = "eng_a2_exam_state_v1";
+    const STORAGE_KEY = "eng_a2_exam_state_v2";
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || null;
+
+    // Ad soyaddan güvenli Firebase anahtarı üret (başka cihazdan girse bile aynı oturumu bulması için)
+    function makeSessionKey(name) {
+        return name.trim().toLowerCase()
+            .replace(/ə/g, 'e').replace(/ı/g, 'i').replace(/ö/g, 'o')
+            .replace(/ü/g, 'u').replace(/ğ/g, 'g').replace(/ş/g, 's').replace(/ç/g, 'c')
+            .replace(/[^a-z0-9]/g, '_');
+    }
+
+    function setSyncBadge(status, text) {
+        const el = document.getElementById("sync-status");
+        el.className = "status-pill " + status;
+        el.innerText = text;
+    }
+
+    window.addEventListener('online', () => {
+        setSyncBadge("online", "● İnternet Bərpa Oldu");
+        if (state && !state.submitted) syncToCloud();
+    });
+
+    window.addEventListener('offline', () => {
+        setSyncBadge("offline", "● Oflayn Rejim (Cihazda Saxlanılır)");
+    });
 
     function shuffleArray(arr) {
         const copy = [...arr];
@@ -275,17 +341,63 @@ apiKey: "AIzaSyAg2i2nounPxxyWYWl-0vlCgofcdonlOx4",
         return copy;
     }
 
-    function saveState() {
+    // Hem yerel cihaza hem buluta (Firebase) anında kaydet
+    async function saveState(syncCloud = true) {
+        if (!state) return;
+        state.lastUpdated = Date.now();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+        if (syncCloud && navigator.onLine && state.sessionKey && !state.submitted) {
+            await syncToCloud();
+        }
     }
 
-    window.startExam = function() {
+    async function syncToCloud() {
+        try {
+            setSyncBadge("saving", "↻ Buluda Yazılır...");
+            const sessionRef = ref(db, 'active_sessions/' + state.sessionKey);
+            await set(sessionRef, state);
+            setSyncBadge("online", "● Avtomatik Yadda Saxlanıldı");
+        } catch (e) {
+            setSyncBadge("offline", "● Lokal Yaddaş Aktiv");
+        }
+    }
+
+    window.startOrResumeExam = async function() {
         const nameInput = document.getElementById("student-name").value.trim();
         if (!nameInput) {
             alert("Zəhmət olmasa ad və soyadınızı daxil edin!");
             return;
         }
-        // Şıkları her öğrenci için karıştır ama doğru cevabın orijinal indeksini takip et
+
+        const btn = document.getElementById("start-btn");
+        btn.disabled = true;
+        btn.innerText = "Sessiya yoxlanılır...";
+
+        const sessionKey = makeSessionKey(nameInput);
+
+        // 1. Önce Firebase'de bu isimle yarım kalmış oturum var mı kontrol et (elektrik/cihaz değişimi için)
+        if (navigator.onLine) {
+            try {
+                const snap = await get(ref(db, 'active_sessions/' + sessionKey));
+                if (snap.exists()) {
+                    const cloudState = snap.val();
+                    if (cloudState && !cloudState.submitted && cloudState.questions) {
+                        cloudState.answers = cloudState.answers || {};
+                        state = cloudState;
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                        btn.disabled = false;
+                        btn.innerText = "İmtahana Başla / Davam Et";
+                        renderExam(true);
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.warn("Bulud yoxlaması keçildi, lokal davam edilir:", err);
+            }
+        }
+
+        // 2. Yarım kalmış oturum yoksa sıfırdan oluştur
         const preparedQuestions = rawQuestions.map(item => {
             const indexedOpts = item.options.map((text, idx) => ({ text, isCorrect: idx === item.correct }));
             return {
@@ -298,27 +410,42 @@ apiKey: "AIzaSyAg2i2nounPxxyWYWl-0vlCgofcdonlOx4",
 
         state = {
             studentName: nameInput,
+            sessionKey: sessionKey,
             questions: preparedQuestions,
             answers: {},
+            scrollY: 0,
             submitted: false
         };
-        saveState();
-        renderExam();
+
+        await saveState(true);
+        btn.disabled = false;
+        btn.innerText = "İmtahana Başla / Davam Et";
+        renderExam(false);
     };
 
-    function renderExam() {
+    function renderExam(isResumed = false) {
         document.getElementById("start-screen").classList.add("hidden");
         document.getElementById("result-screen").classList.add("hidden");
         document.getElementById("exam-screen").classList.remove("hidden");
         document.getElementById("display-student").innerText = "Tələbə: " + state.studentName;
 
+        if (isResumed && Object.keys(state.answers || {}).length > 0) {
+            document.getElementById("resume-notice").classList.remove("hidden");
+        } else {
+            document.getElementById("resume-notice").classList.add("hidden");
+        }
+
         const container = document.getElementById("questions-container");
         container.innerHTML = "";
         const letters = ["A", "B", "C", "D"];
+        state.answers = state.answers || {};
 
         state.questions.forEach((item, qIdx) => {
             const card = document.createElement("div");
-            card.className = "question-card";
+            const isAnswered = state.answers[item.id] !== undefined;
+            card.className = "question-card" + (isAnswered ? " answered" : "");
+            card.id = "card_" + item.id;
+
             let optionsHtml = "";
             item.options.forEach((opt, optIdx) => {
                 const checked = state.answers[item.id] === optIdx ? "checked" : "";
@@ -336,22 +463,63 @@ apiKey: "AIzaSyAg2i2nounPxxyWYWl-0vlCgofcdonlOx4",
             `;
             container.appendChild(card);
         });
+
         updateProgress();
+
+        // Kaldığı kaydırma pozisyonuna veya ilk boş soruya otomatik odaklan
+        setTimeout(() => {
+            if (state.scrollY && state.scrollY > 0) {
+                window.scrollTo({ top: state.scrollY, behavior: 'smooth' });
+            } else {
+                const firstUnanswered = state.questions.find(q => state.answers[q.id] === undefined);
+                if (firstUnanswered && Object.keys(state.answers).length > 0) {
+                    const target = document.getElementById("card_" + firstUnanswered.id);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        }, 150);
     }
 
-    window.selectAnswer = function(qId, optIdx) {
+    // Sayfa kaydırıldıkça konumu kaydet
+    let scrollTimeout;
+    window.addEventListener("scroll", () => {
+        if (!state || state.submitted) return;
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+            state.scrollY = window.scrollY;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }, 400);
+    });
+
+    // Sekme kapanırken veya elektrik kesilmeden önceki son anda yerel kaydı garantile
+    window.addEventListener("beforeunload", () => {
+        if (state && !state.submitted) {
+            state.scrollY = window.scrollY;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+    });
+
+    window.selectAnswer = async function(qId, optIdx) {
         state.answers[qId] = optIdx;
-        saveState();
+        state.scrollY = window.scrollY;
+        const card = document.getElementById("card_" + qId);
+        if (card) card.classList.add("answered");
         updateProgress();
+        await saveState(true);
     };
 
     function updateProgress() {
-        const count = Object.keys(state.answers).length;
+        const count = Object.keys(state.answers || {}).length;
         document.getElementById("progress-text").innerText = `Cavablandırılıb: ${count} / ${state.questions.length}`;
     }
 
     window.submitExam = async function() {
-        const answeredCount = Object.keys(state.answers).length;
+        if (!navigator.onLine) {
+            alert("İnternet bağlantınız yoxdur! Cavablarınız yaddaşdadır. İnternet bərpa olunan kimi 'Bitir və Göndər' düyməsini sıxın.");
+            return;
+        }
+
+        const answeredCount = Object.keys(state.answers || {}).length;
         if (answeredCount < state.questions.length) {
             if (!confirm(`${state.questions.length - answeredCount} sual boş qalıb. Yenə də bitirmək istəyirsiniz?`)) return;
         }
@@ -380,14 +548,19 @@ apiKey: "AIzaSyAg2i2nounPxxyWYWl-0vlCgofcdonlOx4",
 
         try {
             await push(resultsRef, payload);
+            // Sınav bittiği için yarım kalan oturum kaydını Firebase'den temizle
+            if (state.sessionKey) {
+                await remove(ref(db, 'active_sessions/' + state.sessionKey));
+            }
         } catch (err) {
             console.error("Firebase xətası:", err);
-            alert("Nəticə ekranda göstərilir, lakin Firebase bağlantısını yoxlayın.");
+            alert("Göndərilmə zamanı xəta baş verdi, zəhmət olmasa yenidən cəhd edin.");
+            return;
         }
 
         state.submitted = true;
         state.lastResult = payload;
-        saveState();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         showResult(payload);
     };
 
@@ -418,7 +591,7 @@ apiKey: "AIzaSyAg2i2nounPxxyWYWl-0vlCgofcdonlOx4",
     window.closeAdmin = function() {
         document.getElementById("admin-screen").classList.add("hidden");
         if (state && state.submitted) showResult(state.lastResult);
-        else if (state) renderExam();
+        else if (state) renderExam(true);
         else document.getElementById("start-screen").classList.remove("hidden");
     };
 
@@ -463,11 +636,27 @@ apiKey: "AIzaSyAg2i2nounPxxyWYWl-0vlCgofcdonlOx4",
         }
     };
 
-    // Səhifə yenilənəndə əvvəlki vəziyyəti bərpa et
-    if (state) {
-        if (state.submitted && state.lastResult) showResult(state.lastResult);
-        else renderExam();
-    }
+    // Səhifə açılan kimi əvvəlki yarımçıq sessiyanı avtomatik bərpa et
+    (async function initAutoRestore() {
+        if (!navigator.onLine) setSyncBadge("offline", "● Oflayn Rejim (Cihazda Saxlanılır)");
+        if (state) {
+            if (state.submitted && state.lastResult) {
+                showResult(state.lastResult);
+            } else if (state.questions) {
+                // İnternet varsa buluddakı ən son versiya ilə müqayisə et
+                if (navigator.onLine && state.sessionKey) {
+                    try {
+                        const snap = await get(ref(db, 'active_sessions/' + state.sessionKey));
+                        if (snap.exists() && snap.val().lastUpdated > (state.lastUpdated || 0)) {
+                            state = snap.val();
+                            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                        }
+                    } catch (e) {}
+                }
+                renderExam(true);
+            }
+        }
+    })();
 </script>
 </body>
 </html>
