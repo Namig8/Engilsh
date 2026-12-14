@@ -348,7 +348,7 @@
       </p>
       <div class="info-badges">
         <span class="info-chip">Fənn: Kompüter İnzibatçısı (Qarışıq Baza)</span>
-        <span class="info-chip">Sual sayı: 100 (15 İngilis dili + 85 İKT/Şəbəkə — qarışıq)</span>
+        <span class="info-chip">Sual sayı: 100 (10 İngilis dili + 60 İnzibatçı + 15 Karyera + 15 137&80 — qarışıq)</span>
         <span class="info-chip">Müddət: 60 dəqiqə</span>
       </div>
       <div id="sessionInfoBanner" class="active-banner hidden"></div>
@@ -433,1113 +433,112 @@
     const EXAM_DURATION_SEC = 60 * 60;
     const SUBJECT_NAME = "Kompüter İnzibatçısı";
     const FIXED_GROUP = "Kompüter İnzibatçısı";
-    const STORAGE_KEY = "ki_mixed_100_state_v1";
-    const SESSIONS_MAP_KEY = "ki_mixed_100_sessions_v1";
-    const RESULTS_STORE_KEY = "ki_mixed_100_results_v1";
+    const STORAGE_KEY = "ki_mixed_100_v2_state";
+    const SESSIONS_MAP_KEY = "ki_mixed_100_v2_sessions";
+    const RESULTS_STORE_KEY = "ki_mixed_100_v2_results";
 
-    // 100 SUAL — İngilis dili (A2) və İKT/Şəbəkə sualları bir-birinə qarışdırılıb
     const QUESTIONS = [
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Virtual lokal şəbəkələrin sadə variantlarının yaradılması zamanı kommutatorun portları nəyə təhkim edilir?",
-            "o": [
-                  "Konkret virtual şəbəkəyə",
-                  "yüksək məhsuldarlığa",
-                  "Kompüter sistemi inzibatçısına",
-                  "İnternetə çıxışa"
-            ],
-            "id": 1
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Qrafik prosessorun (GPU-Graphics Processing Unit) əsas vəzifəsi hansı variantda düzgün göstərilmişdir?",
-            "o": [
-                  "Çoxsaylı  nüvələr hesabına paralel riyazi hesablamalar apararaq vektor və həndəsi məlumatları rast təsvirlərə (piksellərə) çevirmək və kadrların render prosesini sürətləndirmək.",
-                  "Əməliyyat sisteminin nüvə proseslərini idarə etmək, giriş-çıxış qurğuları arasında kəsilmələri tənzimləmək və ardıcıl məntiqi əməliyyatları yüksək tezliklə yerinə yetirmək.",
-                  "Sistemin müvəqqəti emal olunan maşın kodlarını və aktiv tətbiqlərin verilənlərini enerji kəsilənə qədər yüksək sürətdə buferləşdirərək saxlamaq.",
-                  "Rəqəmsal audio siqnalları analoq dalğalara çevirmək və şifrələnmiş şəbəkə paketlərinin marşrutlaşdırılmasını aparat səviyyəsində təmin etmək."
-            ],
-            "id": 2
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "RGB modelində rənglər necə formalaşır?",
-            "o": [
-                  "İşığın toplanması ilə (additive)",
-                  "Boyaların qarışması ilə",
-                  "Filtrlərlə",
-                  "Kölgə ilə"
-            ],
-            "id": 3
-      },
-      {
-            "m": "İngilis Dili (A2) — Internal and External Computer Devices",
-            "q": "Inside the computer, the processor gets very hot when working fast. Which internal device sits on top of the processor to blow air and keep it cool?",
-            "o": [
-                  "Cooling fan (Cooler)",
-                  "Sound card",
-                  "Optical drive",
-                  "Webcam"
-            ],
-            "id": 4
-      },
-      {
-            "m": "Sağlamlıq və əməyin mühafizəsi",
-            "q": "Əmək qanunvericiliyinə və əməyin mühafizəsi tələblərinə dövlət nəzarətini hansı qurum həyata keçirir?",
-            "o": [
-                  "Dövlət Əmək Müfəttişliyi Xidməti.",
-                  "Dövlət Gömrük Komitəsi.",
-                  "Mərkəzi Bank.",
-                  "Dövlət Statistika Komitəsi."
-            ],
-            "id": 5
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Uzaqlaşdırılmış kompüterlə qarşılıqlı təsiri təmin edən xidmət növüdür:",
-            "o": [
-                  "Telnet",
-                  "Usenet",
-                  "Archie",
-                  "WAIS"
-            ],
-            "id": 6
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Windows əməliyyat sistemində yeni proqram quraşdırıldıqdan sonra sistemdə problemlər yaranıb. İstifadəçi şəxsi sənədlərini silmədən əvvəlki sistem vəziyyətinə qayıtmaq istəyir. Hansı vasitə daha uyğundur?",
-            "o": [
-                  "System Restore vasitəsilə əvvəlki bərpa nöqtəsinə qayıtmaq.",
-                  "Disk Cleanup vasitəsilə bütün sistem fayllarını silmək.",
-                  "Task Manager vasitəsilə bütün istifadəçi hesablarını bağlamaq.",
-                  "Device Manager vasitəsilə bütün qurğuları deaktiv etmək."
-            ],
-            "id": 7
-      },
-      {
-            "m": "İngilis Dili (A2) — Internal and External Computer Devices",
-            "q": "When you want to type letters, numbers, and commands into a computer from the outside, which external input device do you use?",
-            "o": [
-                  "Keyboard",
-                  "Speaker",
-                  "Projector",
-                  "Power Supply"
-            ],
-            "id": 8
-      },
-      {
-            "m": "Sağlamlıq və əməyin mühafizəsi",
-            "q": "Əmək Məcəlləsinin 215-ci maddəsi hansı məsələyə aiddir?",
-            "o": [
-                  "İşəgötürənin əməyin mühafizəsi üzrə vəzifələrinə.",
-                  "İşçinin illik məzuniyyət müddətinə.",
-                  "Əməkhaqqının hesablanması qaydalarına.",
-                  "Əmək müqaviləsinin müddətinə."
-            ],
-            "id": 9
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Bir şəhərin müxtəlif rayonlarında yerləşən dövlət müəssisələri yüksək sürətli rabitə infrastrukturu vasitəsilə birləşdirilir. Bu şəbəkə növü hansıdır?",
-            "o": [
-                  "MAN – şəhər miqyaslı şəbəkədir və LAN şəbəkələrini şəhər daxilində birləşdirə bilər.",
-                  "PAN – şəxsi cihazlar arasında qısa məsafəli şəbəkədir.",
-                  "SAN – yalnız printerlər arasında yaradılan şəbəkədir.",
-                  "WLAN – yalnız kabel vasitəsilə yaradılan qlobal şəbəkədir."
-            ],
-            "id": 10
-      },
-      {
-            "m": "Sağlamlıq və əməyin mühafizəsi",
-            "q": "Əməyin mühafizəsi sisteminin əsas məqsədi hansıdır?",
-            "o": [
-                  "İşçilərin həyatını və sağlamlığını qorumaq, istehsalat xəsarətlərinin və peşə xəstəliklərinin qarşısını almaq.",
-                  "Yalnız müəssisənin gəlirlərini artırmaq.",
-                  "İşçilərin iş saatlarını artırmaq.",
-                  "Kompüterlərin texniki göstəricilərini yüksəltmək."
-            ],
-            "id": 11
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Prosessorun keş yaddaşının (Cache Memory) əsas funksiyası nədir?",
-            "o": [
-                  "Prosessorun tez-tez istifadə etdiyi məlumat və əmrlərə daha sürətli çıxışını təmin etmək.",
-                  "Kompüterdə bütün faylların ehtiyat nüsxəsini yaratmaq",
-                  "Operativ yaddaşın fiziki tutumunu artırmaq.",
-                  "Kompüterin elektrik enerjisini tənzimləmək."
-            ],
-            "id": 12
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "SSD və RAM yaddaş qurğularının əsas fərqi hansı variantda düzgün izah edilmişdir?",
-            "o": [
-                  "SSD məlumatları enerji kəsildikdə də saxlayır, RAM isə enerji kəsildikdə müvəqqəti məlumatları itirir.",
-                  "SSD yalnız müvəqqəti məlumat saxlayır, RAM isə məlumatları daimi qoruyur.",
-                  "Hər iki yaddaş növü enerji kəsildikdə bütün məlumatları itirir",
-                  "RAM məlumatları daimi saxlayır, SSD isə yalnız proqramların icrası üçün istifadə olunur."
-            ],
-            "id": 13
-      },
-      {
-            "m": "İKT",
-            "q": "Windows 10-da ekran görüntüsü almaq üçün klaviatura qisayolun seçin",
-            "o": [
-                  "Win + Print Screen",
-                  "Ctrl + P",
-                  "Alt + Z",
-                  "Shift + S"
-            ],
-            "id": 14
-      },
-      {
-            "m": "İngilis Dili (A2) — Internal and External Memory",
-            "q": "What is the name of the traditional internal storage drive that uses spinning magnetic disks inside the computer to store large amounts of files, movies, and games?",
-            "o": [
-                  "HDD (Hard Disk Drive)",
-                  "RAM",
-                  "Printer",
-                  "Microphone"
-            ],
-            "id": 15
-      },
-      {
-            "m": "İngilis Dili (A2) — Internal and External Computer Devices",
-            "q": "Which external output device looks like a television screen and shows you pictures, videos, text, and everything you are doing on the computer?",
-            "o": [
-                  "Monitor",
-                  "Mouse",
-                  "Microphone",
-                  "Processor"
-            ],
-            "id": 16
-      },
-      {
-            "m": "Sağlamlıq və əməyin mühafizəsi",
-            "q": "İşçi iş yerində təhlükəli vəziyyət aşkar etdikdə hansı hüquqa malikdir?",
-            "o": [
-                  "Təhlükə barədə məlumat vermək və qanunvericiliklə nəzərdə tutulmuş qaydada təhlükəsiz əmək şəraiti tələb etmək.",
-                  "Təhlükəni gizlətmək.",
-                  "Avadanlığın nasazlığını öz hesabına aradan qaldırmaq məcburiyyətində olmaq.",
-                  "Rəhbərliyin icazəsi olmadan elektrik qurğularını təmir etmək."
-            ],
-            "id": 17
-      },
-      {
-            "m": "İngilis Dili (A2) — Internal and External Computer Devices",
-            "q": "Inside the computer case, there is a small chip that acts as the 'brain' of the computer, calculates data, and runs all programs. What is this internal component called?",
-            "o": [
-                  "CPU (Central Processing Unit)",
-                  "Monitor",
-                  "Keyboard",
-                  "USB Flash Drive"
-            ],
-            "id": 18
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "2 düym neçə sm-dir?",
-            "o": [
-                  "5,08 sm",
-                  "8,05 sm",
-                  "5 sm",
-                  "5,05 sm"
-            ],
-            "id": 19
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Which component stores digital information and provides the instructions and processing power the computer needs to do its work?",
-            "o": [
-                  "CPU",
-                  "Motherboard",
-                  "RAM",
-                  "Hard Drive"
-            ],
-            "id": 20
-      },
-      {
-            "m": "İKT",
-            "q": "İstifadəçiyə saxta bank səhifəsinə yönləndirən elektron məktub göndərilir. Məqsəd onun giriş məlumatlarını əldə etməkdir. Bu hansı hücum növüdür?",
-            "o": [
-                  "Phishing",
-                  "Brute Force",
-                  "Spoofing",
-                  "Vishing"
-            ],
-            "id": 21
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Real vaxt rejimində video yayımı həyata keçirən tətbiqdə bəzi paketlərin itirilməsi mümkündür, lakin gecikmənin minimum olması vacibdir. Hansı nəqliyyat protokolu bu məqsəd üçün daha uyğun ola bilər?",
-            "o": [
-                  "UDP – bağlantı yaratmadan məlumat ötürür və TCP ilə müqayisədə daha az əlavə nəzarət mexanizminə malikdir.",
-                  "TCP – hər bir paketin çatdırılmasını təsdiqləmədən ötürür",
-                  "FTP – real vaxt rejimində məlumat paketlərini marşrutlaşdırır.",
-                  "SMTP – video məlumatlarını ötürmək üçün nəzərdə tutulmuş nəqliyyat protokoludur."
-            ],
-            "id": 22
-      },
-      {
-            "m": "İngilis Dili (A2) — Internal and External Memory",
-            "q": "Inside a computer, there is a permanent internal memory chip that stores the startup instructions (BIOS) and cannot be easily changed or erased when power is off. What is it?",
-            "o": [
-                  "ROM (Read-Only Memory)",
-                  "Cache memory",
-                  "Memory card",
-                  "Mouse pad"
-            ],
-            "id": 23
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Ana platanın (Motherboard) kompüter sistemində əsas funksiyası hansıdır?",
-            "o": [
-                  "Kompüterin əsas aparat komponentləri arasında fiziki əlaqəni və məlumat mübadiləsini təmin etmək.",
-                  "Bütün məlumatları uzunmüddətli yaddaşda saxlamaq.",
-                  "Qrafik təsvirləri emal edərək monitora ötürmək.",
-                  "Elektrik enerjisini prosessorun hesablamalarına çevirmək."
-            ],
-            "id": 24
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "CMD əmr sətirində kompüterin sərt disklərini, bölmələrini (partitions) və həcmlərini idarə etmək üçün istifadə olunan əmr aləti hansıdır?",
-            "o": [
-                  "diskpart",
-                  "format",
-                  "chkdsk",
-                  "fdisk"
-            ],
-            "id": 25
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Kompüterdə fiziki RAM yaddaşı tam dolduqda əməliyyat sistemi diskdəki müəyyən sahədən əlavə yaddaş kimi istifadə edir. Bu mexanizm necə adlanır?",
-            "o": [
-                  "Virtual yaddaş (Virtual Memory).",
-                  "Keş yaddaşı (Cache Memory).",
-                  "Daimi yaddaş (ROM).",
-                  "Registr yaddaşı (Register Memory)."
-            ],
-            "id": 26
-      },
-      {
-            "m": "İKT",
-            "q": "Brauzerdə açılan tab bağlamaq üçün olan kombinasıyanı göstər",
-            "o": [
-                  "Ctrl + W",
-                  "Ctrl + P",
-                  "Ctrl + J",
-                  "Alt + W"
-            ],
-            "id": 27
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Windows normal rejimdə açılarkən sürücü və ya proqram konfliktinə görə problemlər yaranır. Sistemi minimum sayda sürücü və xidmətlə başladaraq nasazlığı araşdırmaq üçün hansı rejim seçilməlidir?",
-            "o": [
-                  "Safe Mode.",
-                  "Sleep Mode.",
-                  "Hibernate Mode.",
-                  "Airplane Mode."
-            ],
-            "id": 28
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Star topologiyasında hansı qurğu əsasdır?",
-            "o": [
-                  "Switch",
-                  "Router",
-                  "Hub",
-                  "Navigator"
-            ],
-            "id": 29
-      },
-      {
-            "m": "İngilis Dili (A2) — Internal and External Memory",
-            "q": "Which small, portable external memory device can you put in your pocket and plug into any computer's USB port to carry your files with you?",
-            "o": [
-                  "USB Flash Drive",
-                  "Motherboard",
-                  "CPU",
-                  "Power Supply"
-            ],
-            "id": 30
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Müəssisə öz daxili məlumat sistemini yalnız əməkdaşları üçün əlçatan edir, lakin müəyyən məlumatları tərəfdaş şirkətlərlə də təhlükəsiz paylaşmaq istəyir. Bu halda hansı yanaşma düzgündür?",
-            "o": [
-                  "Daxili sistem Intranet, səlahiyyət verilmiş tərəfdaşlara açılan məhdud giriş isə Extranet adlanır.",
-                  "Hər iki sistem yalnız internet provayderləri tərəfindən idarə olunur.",
-                  "Intranet yalnız qlobal internetə açıq olur, Extranet isə tamamilə oflayn işləyir.",
-                  "Intranet və Extranet eyni anlayışdır və aralarında fərq yoxdur."
-            ],
-            "id": 31
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Bütün fəhlələr hər nə qədər bir işin təhlükəsizlik qaydaları və üsulları ilə aparılan dövrə təkrar keçməlidirlər?",
-            "o": [
-                  "Hər rubdə",
-                  "Hər altı aydan bir",
-                  "Hər il",
-                  "Hər ay"
-            ],
-            "id": 32
-      },
-      {
-            "m": "Sağlamlıq və əməyin mühafizəsi",
-            "q": "İT laboratoriyasında kompüterlərin havalandırma dəlikləri sənədlərlə örtülüb və avadanlıqlar həddindən artıq qızır. Əsas təhlükə hansıdır?",
-            "o": [
-                  "Avadanlığın həddindən artıq qızması nəticəsində yanğın və texniki nasazlıq riskinin artması.",
-                  "Monitorun təsvir ölçüsünün avtomatik azalması.",
-                  "İnternet bağlantısının sürətinin artması.",
-                  "Operativ yaddaşın avtomatik genişlənməsi."
-            ],
-            "id": 33
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Məlumatların etibarlılığını artırmaq üçün iki diskdə eyni məlumatların saxlanılması tələb olunur. Bu məqsədlə hansı RAID səviyyəsi istifadə edilir?",
-            "o": [
-                  "RAID 1 – məlumatların güzgülənməsi (Mirroring).",
-                  "RAID 0 – məlumatların disklər arasında bölüşdürülməsi.",
-                  "RAID 5 – məlumatların paritet informasiyası ilə saxlanılması.",
-                  "RAID 6 – ikiqat paritet informasiyasından istifadə."
-            ],
-            "id": 34
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Müəssisədəki LAN şəbəkəsinin internetə çıxışını təmin etmək və müxtəlif IP şəbəkələri arasında məlumat paketlərini ötürmək tələb olunur. Hansı qurğu əsas funksiyanı yerinə yetirir?",
-            "o": [
-                  "Router – müxtəlif IP şəbəkələri arasında paketləri marşrutlaşdırır.",
-                  "Switch – müxtəlif şəbəkələr arasında IP marşrutlarını avtomatik müəyyənləşdirir.",
-                  "Repeater – IP ünvanlarını paylayır.",
-                  "Hub – məlumat paketlərinin ən optimal marşrutunu seçir."
-            ],
-            "id": 35
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Prosessor tez-tez istifadə etdiyi məlumatları daha sürətli əldə etmək üçün keş yaddaşından istifadə edir. L1, L2 və L3 keş yaddaşları ilə bağlı hansı fikir doğrudur",
-            "o": [
-                  "L1 ən sürətli və ən kiçik tutumlu keş yaddaşıdır, L3 isə nisbətən böyük tutuma malikdir və L1-dən yavaşdır.",
-                  "L3 keş yaddaşı həmişə L1-dən daha sürətlidir və daha kiçik tutuma malikdir.",
-                  "Keş yaddaşı yalnız kompüter söndürüldükdə məlumatları qorumaq üçün istifadə edilir.",
-                  "Keş yaddaşı əməliyyat sisteminin quraşdırıldığı əsas yaddaş qurğusudur."
-            ],
-            "id": 36
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "İdrakımız bir dəfəyə nə etməyə \"öyrəşib\"?",
-            "o": [
-                  "Çoxlu sayda iş görməyə",
-                  "Yalnız düşünməyə",
-                  "Heç bir iş görməməyə",
-                  "Yalnız 1 iş görməyə"
-            ],
-            "id": 37
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Zamanla işləyən ayaqların düzgün vəziyyətdə kompüterdə hansı problemə səbəb ola bilər?",
-            "o": [
-                  "Qan dövranının dəyişməsi və şişkinlik",
-                  "Gözlərin dincəlməsi",
-                  "Boyunun uzanması",
-                  "Qol işlərinin inkişafı"
-            ],
-            "id": 38
-      },
-      {
-            "m": "İngilis Dili (A2) — Number Systems",
-            "q": "If you write the decimal number 5 in the binary number system (using only 0s and 1s), what does it look like?",
-            "o": [
-                  "101",
-                  "100",
-                  "111",
-                  "10"
-            ],
-            "id": 39
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Dinamik IP hardan alınır",
-            "o": [
-                  "DHCP",
-                  "Registrar",
-                  "DNS",
-                  "Modem"
-            ],
-            "id": 40
-      },
-      {
-            "m": "İKT",
-            "q": "NotPetya hücumunun geniş yayılmasının nəticələrindən biri nə olmuşdur?",
-            "o": [
-                  "Müxtəlif ölkələrdə təşkilatların kompüter sistemlərinin və iş proseslərinin ciddi şəkildə pozulması.",
-                  "Bütün internet şəbəkələrinin sürətinin artması.",
-                  "Əməliyyat sistemlərinin avtomatik yenilənməsi.",
-                  "Kompüter viruslarının tamamilə yox olması."
-            ],
-            "id": 41
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Windows əməliyyat sistemində proqram cavab vermədikdə və istifadəçi onu bağlaya bilmədikdə hansı əməliyyat daha məqsədəuyğundur?",
-            "o": [
-                  "Task Manager vasitəsilə həmin proqramın prosesini End Task əmri ilə dayandırmaq.",
-                  "Disk Management vasitəsilə sistem diskini deaktiv etmək.",
-                  "Device Manager vasitəsilə prosessoru söndürmək.",
-                  "Disk Cleanup vasitəsilə proqramın prosesini silmək."
-            ],
-            "id": 42
-      },
-      {
-            "m": "İKT",
-            "q": "Sıxılmış arxiv faylın  uzantısını göstər",
-            "o": [
-                  ".zip",
-                  ".png",
-                  ".mp4",
-                  ".html"
-            ],
-            "id": 43
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Virtual şəbəkələrdə məhsuldarlığın artma səbəbi",
-            "o": [
-                  "Magistralda genişyayım trafikinin azalması",
-                  "Kabel dəyişməsi",
-                  "Tək xəttlə işləmək",
-                  "Serverlərin çox olması"
-            ],
-            "id": 44
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Windows-da NTFS fayl sistemindən istifadə edilən diskdə istifadəçinin müəyyən qovluğa yalnız oxumaq hüququna malik olması tələb olunur. Hansı parametr tətbiq edilməlidir?",
-            "o": [
-                  "Security bölməsində istifadəçiyə Read icazəsi vermək.",
-                  "Disk Management-də qovluğu Unallocated etmək.",
-                  "Task Manager-də istifadəçinin proseslərini artırmaq.",
-                  "Device Manager-də qovluğun sürücüsünü yeniləmək."
-            ],
-            "id": 45
-      },
-      {
-            "m": "İngilis Dili (A2) — Internal and External Computer Devices",
-            "q": "All internal parts of a computer—such as the processor, memory sticks, and graphics card—are connected to one large main circuit board inside the case. What is its name?",
-            "o": [
-                  "Motherboard",
-                  "Hard Disk",
-                  "Printer",
-                  "Scanner"
-            ],
-            "id": 46
-      },
-      {
-            "m": "İKT",
-            "q": "Hücum öncəsi xəbərdarlıq olur?",
-            "o": [
-                  "Çox vaxt olmur",
-                  "Hər zaman olur",
-                  "Mesaj gəlir",
-                  "Reklam düşür"
-            ],
-            "id": 47
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Bir müəssisədə eyni fiziki LAN infrastrukturu üzərində Mühasibatlıq, İnsan Resursları və İT şöbələrinin şəbəkə trafikini məntiqi olaraq bir-birindən ayırmaq tələb olunur. Hansı texnologiyadan istifadə edilməlidir?",
-            "o": [
-                  "VLAN – vahid fiziki şəbəkəni məntiqi olaraq ayrı-ayrı yayım domenlərinə bölür.",
-                  "WAN – bütün kompüterlərin fiziki məsafəsini azaldır.",
-                  "DNS – kompüterləri şöbələrə görə avtomatik qruplaşdırır.",
-                  "FTP – lokal şəbəkədə trafik bölmələri yaradır."
-            ],
-            "id": 48
-      },
-      {
-            "m": "İngilis Dili (A2) — Number Systems",
-            "q": "In the binary number system, a single digit (either 0 or 1) is the smallest unit of digital information in a computer. What is this unit called?",
-            "o": [
-                  "Bit",
-                  "Byte",
-                  "Kilobyte",
-                  "Megabyte"
-            ],
-            "id": 49
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "RGB (255, 255, 255) nədir?",
-            "o": [
-                  "Ağ",
-                  "Qara",
-                  "Boz",
-                  "Mavi"
-            ],
-            "id": 50
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Which of the following is used to type letters?",
-            "o": [
-                  "Keyboard",
-                  "printer",
-                  "mouse",
-                  "monitor"
-            ],
-            "id": 51
-      },
-      {
-            "m": "İKT",
-            "q": "Klaster ölçüsü 4 KB olan diskdə hər biri 1 KB ölçüsündə 6 fayl saxlanılır. Faylların diskdə tutduğu ümumi yer nə qədərdir?",
-            "o": [
-                  "24 KB",
-                  "6 KB",
-                  "12 KB",
-                  "16 KB"
-            ],
-            "id": 52
-      },
-      {
-            "m": "İngilis Dili (A2) — Number Systems",
-            "q": "Computers do not understand human words directly; they use a special number system that has only two digits: 0 and 1. What is this system called?",
-            "o": [
-                  "Binary system (Base-2)",
-                  "Decimal system (Base-10)",
-                  "Octal system (Base-8)",
-                  "Hexadecimal system (Base-16)"
-            ],
-            "id": 53
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Urban Network nədir?",
-            "o": [
-                  "Şəhər səviyyəsində qurulan kompüter şəbəkəsi",
-                  "Şəxsi şəbəkə",
-                  "Oyun serveri",
-                  "Ev Wi-Fi şəbəkəsi"
-            ],
-            "id": 54
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Açıq kodlu (Open Source) proqram nədir?",
-            "o": [
-                  "Kodu hamıya açıq olan, istəyən şəxsin baxıb dəyişdirə bildiyi proqram-məs (Linux)",
-                  "Qapalı mənbəli proqram",
-                  "Yalnız pulla satılan proqram",
-                  "Yalnız bir istifadəçi üçün nəzərdə tutulan proqram"
-            ],
-            "id": 55
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Müxtəlif şəbəkələri birləşdirən və məlumat paketləri marşrutlaşdıran şəbəkə avadanlığı nədir?",
-            "o": [
-                  "Router",
-                  "Skaner",
-                  "Modem",
-                  "mərkəz"
-            ],
-            "id": 56
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Brauzerdə HTML səhifəsinin elementlərinin vizual tərtibatını, rənglərini, şriftlərini və müxtəlif ekran ölçülərinə uyğunlaşmasını (responsive dizayn) hansı texnologiya təmin edir?",
-            "o": [
-                  "CSS",
-                  "SQL",
-                  "Node.js",
-                  "REST API"
-            ],
-            "id": 57
-      },
-      {
-            "m": "İngilis Dili (A2) — Internal and External Memory",
-            "q": "Which modern internal storage device has no moving parts, reads and writes files very quickly, and saves your operating system and personal data permanently?",
-            "o": [
-                  "SSD (Solid State Drive)",
-                  "RAM stick",
-                  "Monitor",
-                  "Keyboard"
-            ],
-            "id": 58
-      },
-      {
-            "m": "İKT",
-            "q": "Sosial mühəndislik hücumlarından qorunmaq üçün ən düzgün yanaşma hansıdır?",
-            "o": [
-                  "Şəxsiyyəti və sorğunun həqiqiliyini müstəqil kanalla yoxlamaq, şübhəli keçidlərə daxil olmamaq.",
-                  "Tanış görünən bütün məktubları açmaq.",
-                  "Şifrəni telefonla tələb edən şəxslərə təqdim etmək.",
-                  "SMS vasitəsilə gələn bütün keçidlərə etibar etmək."
-            ],
-            "id": 59
-      },
-      {
-            "m": "İKT",
-            "q": "Brauzerdə yeni tab üçün əlçatan kombinasiyanı seçin",
-            "o": [
-                  "Ctrl + T",
-                  "Ctrl + Y",
-                  "Alt + K",
-                  "Shift + L"
-            ],
-            "id": 60
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Kompüterə yeni SSD qoşulub, lakin File Explorer-də görünmür. Disk Management bölməsində disk Unallocated kimi göstərilir. Yeni bölmə yaratmaq üçün hansı əməliyyat aparılmalıdır?",
-            "o": [
-                  "Unallocated sahədə New Simple Volume seçərək bölmə yaratmaq, formatlaşdırmaq və disk hərfi təyin etmək.",
-                  "Task Manager-də SSD prosesini End Task etmək.",
-                  "Device Manager-də prosessorun sürücüsünü yeniləmək.",
-                  "Windows Defender vasitəsilə diski skan etmək."
-            ],
-            "id": 61
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Windows əməliyyat sistemində istifadəçi hesablarının idarə edilməsində (User Account Control – UAC) əsas məqsəd nədir?",
-            "o": [
-                  "İcazəsiz dəyişikliklərin qarşısını almaq və inzibati səlahiyyət tələb edən əməliyyatları təsdiqləmək.",
-                  "Kompüterin operativ yaddaşının həcmini avtomatik artırmaq.",
-                  "Sərt diskin fiziki nasazlıqlarını aradan qaldırmaq.",
-                  "Şəbəkənin ötürmə sürətini yüksəltmək."
-            ],
-            "id": 62
-      },
-      {
-            "m": "İKT",
-            "q": "Ransomware hücumuna məruz qalmış kompüterdə fayllar açılmır və onların uzantıları dəyişdirilib. Bu vəziyyət nəyi göstərir?",
-            "o": [
-                  "Faylların şifrələnmiş və əlçatmaz vəziyyətə gətirilmiş ola biləcəyini.",
-                  "Faylların avtomatik sıxıldığını.",
-                  "Kompüterin yaddaşının genişləndirildiyini.",
-                  "Monitorun təsvir ölçüsünün dəyişdiyini."
-            ],
-            "id": 63
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Kompüterdə eyni vaxtda bir neçə proqram işlədilir. RAM yaddaşının həcmi artırıldıqda sistemin məhsuldarlığına təsir edən əsas amil hansıdır?",
-            "o": [
-                  "Eyni vaxtda daha çox proqram və məlumatın operativ yaddaşda saxlanılmasına imkan yaranır, diskə müraciət ehtiyacı azala bilər.",
-                  "Prosessorun takt tezliyi avtomatik olaraq artır.",
-                  "Daimi yaddaş qurğusunun (SSD) fiziki tutumu genişlənir",
-                  "Videokartın qrafik emal sürəti mütləq iki dəfə artır."
-            ],
-            "id": 64
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Müxtəlif kompüterlərdə qarşılıqlı əlaqəli açıq sistem modelinin iki eyniadlı səviyyəsi arasında qarşılıqlı əlaqəni təyin edən qaydalar toplusu necə adlanır?",
-            "o": [
-                  "protokol",
-                  "domen ünvan",
-                  "proqram",
-                  "əməliyyat sistemi"
-            ],
-            "id": 65
-      },
-      {
-            "m": "İKT",
-            "q": "Ən çox hansı istifadəçi hədəfdir?",
-            "o": [
-                  "Təcrübəsiz",
-                  "Pro dizayner",
-                  "Ofis meneceri",
-                  "Konstruktor"
-            ],
-            "id": 66
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Kompüter şəbəkəsində OSI modelinin üçüncü səviyyəsi hansı funksiyanı yerinə yetirir?",
-            "o": [
-                  "Şəbəkələrarası marşrutlaşdırmanı və məntiqi ünvanlaşdırmanı təmin edir.",
-                  "Məlumatların fiziki kabel vasitəsilə ötürülməsini təmin edir.",
-                  "Tətbiqlər arasında məlumat mübadiləsini idarə edir.",
-                  "Məlumatların sıxılmasını və şifrələnməsini həyata keçirir."
-            ],
-            "id": 67
-      },
-      {
-            "m": "Sağlamlıq və əməyin mühafizəsi",
-            "q": "İş yerində işıqlandırmanın qeyri-kafi olması hansı riskə səbəb ola bilər?",
-            "o": [
-                  "Göz yorğunluğuna, görmə gərginliyinə və iş zamanı səhvlərin artmasına.",
-                  "Prosessorun hesablama sürətinin artmasına.",
-                  "Kompüterin yaddaş tutumunun azalmasına",
-                  "Şəbəkə protokollarının dəyişməsinə."
-            ],
-            "id": 68
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Stresi idarə etməyin əsas məqsədi nədir?",
-            "o": [
-                  "Stresi həyatdan çıxara bilməsək də, onu idarə etməyi öyrənmək",
-                  "Streslə mübarizəni tamamilə dayandırmaq",
-                  "Stres səviyyəsinin həmişə yüksək qalmasını təmin etmək",
-                  "Yalnız stres yaradan səbəbləri aradan qaldırmaq"
-            ],
-            "id": 69
-      },
-      {
-            "m": "Sağlamlıq və əməyin mühafizəsi",
-            "q": "İş yerində elektrik avadanlıqlarının torpaqlanmasının əsas məqsədi nədir?",
-            "o": [
-                  "Elektrik sızması zamanı elektrik vurması riskini azaltmaq.",
-                  "Kompüterin prosessor sürətini artırmaq.",
-                  "İnternet bağlantısını qorumaq.",
-                  "Monitorun parlaqlığını tənzimləmək"
-            ],
-            "id": 70
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Şirkət əməkdaşı evdən işləyərkən müəssisənin daxili LAN resurslarına təhlükəsiz şəkildə qoşulmaq istəyir. Hansı texnologiyadan istifadə etmək daha məqsədəuyğundur?",
-            "o": [
-                  "VPN – internet üzərindən şifrələnmiş bağlantı yaradaraq uzaqdan təhlükəsiz giriş təmin edir.",
-                  "Hub – uzaq kompüterə avtomatik IP ünvanı verir.",
-                  "Repeater – məlumatları şifrələyərək internetə çıxarır.",
-                  "Bluetooth – müəssisənin bütün filiallarını birləşdirir."
-            ],
-            "id": 71
-      },
-      {
-            "m": "İKT",
-            "q": "İşçiyə bankın təhlükəsizlik əməkdaşı adından zəng edilir və hesab məlumatları tələb olunur. Bu hücum növü necə adlanır?",
-            "o": [
-                  "Vishing",
-                  "Phishing",
-                  "Smishing",
-                  "Spoofing"
-            ],
-            "id": 72
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "CMYK hansı sahədə daha çox istifadə olunur?",
-            "o": [
-                  "Çap işlərində",
-                  "Video montajda",
-                  "Oyunlarda",
-                  "Veb dizaynda"
-            ],
-            "id": 73
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Mesh topologiyasında əlaqə sayı çox olur, səbəb?",
-            "o": [
-                  "Hər cihaz bir-birinə bağlıdır",
-                  "Tək kabel",
-                  "Router yoxdur",
-                  "Switch yoxdur"
-            ],
-            "id": 74
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "IPl ünvanın uzunluğu nəyə bərabərdir?",
-            "o": [
-                  "32 bitə",
-                  "32 bayta",
-                  "2 bayta",
-                  "64 bitə"
-            ],
-            "id": 75
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Ring topologiyası hansı formada çalışır?",
-            "o": [
-                  "Halqa",
-                  "Xətt",
-                  "Kvadrat",
-                  "Üçbucaq"
-            ],
-            "id": 76
-      },
-      {
-            "m": "İngilis Dili (A2) — Internal and External Memory",
-            "q": "Which type of fast internal memory holds the programs and files you are using right now, but loses all data when you turn off the computer?",
-            "o": [
-                  "RAM (Random Access Memory)",
-                  "USB Flash Drive",
-                  "DVD Disc",
-                  "External Hard Drive"
-            ],
-            "id": 77
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Azərbaycanda gənclərlə aparılan müsahibələrə görə, onların ağır stres keçirməsinin əsas səbəbləri hansılardır?",
-            "o": [
-                  "Valideynlərin təzyiqi və mənalı/məmnunedici iş tapmaq",
-                  "Yüksək məktəb qiymətləri almaq zərurəti",
-                  "Xarici dil öyrənmək çətinliyi",
-                  "Sosial mediada kifayət qədər diqqət almamaq"
-            ],
-            "id": 78
-      },
-      {
-            "m": "Sağlamlıq və əməyin mühafizəsi",
-            "q": "İşəgötürən işçilərə təhlükəsizlik qaydalarını izah edir, lakin qoruyucu vasitələri təmin etmir. Bu halda hansı nəticə doğrudur?",
-            "o": [
-                  "Təhlükəsizlik üzrə öhdəliklər yalnız təlimatlandırma ilə məhdudlaşmır; tələb olunan təhlükəsiz şərait və vasitələr də təmin edilməlidir.",
-                  "Təlimat keçirildiyinə görə bütün öhdəliklər yerinə yetirilmiş sayılır.",
-                  "Qoruyucu vasitələr yalnız işçinin şəxsi seçiminə bağlıdır.",
-                  "Bu məsələ əmək qanunvericiliyinə aid deyil."
-            ],
-            "id": 79
-      },
-      {
-            "m": "Sağlamlıq və əməyin mühafizəsi",
-            "q": "Kompüter laboratoriyasında işçi elektrik cihazını yaş əllə elektrik şəbəkəsindən ayırmağa çalışır. Bu davranış niyə təhlükəlidir?",
-            "o": [
-                  "Elektrik cərəyanının insan bədənindən keçməsi riskini artırır.",
-                  "Kompüterin operativ yaddaşını silir.",
-                  "Şəbəkənin IP ünvanını dəyişir.",
-                  "Monitorun təsvir keyfiyyətini azaldır."
-            ],
-            "id": 80
-      },
-      {
-            "m": "İngilis Dili (A2) — Number Systems",
-            "q": "Which number system uses 16 symbols—the numbers 0 to 9 and the letters A, B, C, D, E, F—and is often used by computer administrators for MAC addresses and color codes?",
-            "o": [
-                  "Hexadecimal system (Base-16)",
-                  "Binary system (Base-2)",
-                  "Decimal system (Base-10)",
-                  "Octal system (Base-8)"
-            ],
-            "id": 81
-      },
-      {
-            "m": "Sağlamlıq və əməyin mühafizəsi",
-            "q": "İT laboratoriyasında yanğınsöndürmə vasitələrinin mövcud olmasının əsas məqsədi nədir?",
-            "o": [
-                  "Yanğın təhlükəsi zamanı müvafiq qaydalara uyğun ilkin müdaxilə imkanını təmin etmək.",
-                  "Elektrik avadanlıqlarının sürətini artırmaq.",
-                  "Otağın temperaturunu daimi azaltmaq.",
-                  "Kompüterlərin tozlanmasının qarşısını almaq."
-            ],
-            "id": 82
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Windows sistemində müəyyən xidmətin (Service) avtomatik başlaması, lakin istifadəçinin həmin xidməti müvəqqəti dayandırmaq istəməsi halında hansı bölmədən istifadə edilməlidir?",
-            "o": [
-                  "Services (services.msc) bölməsindən xidməti seçərək Stop əmrini vermək.",
-                  "Disk Management vasitəsilə sistem bölməsini silmək.",
-                  "File Explorer vasitəsilə Windows qovluğunu adlandırmaq.",
-                  "File Explorer vasitəsilə Windows qovluğunu adlandırmaq."
-            ],
-            "id": 83
-      },
-      {
-            "m": "Sağlamlıq və əməyin mühafizəsi",
-            "q": "Əməyin mühafizəsi üzrə təlimatlandırmanın əsas funksiyası hansıdır?",
-            "o": [
-                  "İşçiləri təhlükələr, təhlükəsiz iş üsulları və fövqəladə hallarda davranış qaydaları ilə tanış etmək.",
-                  "İşçilərin əməkhaqqını müəyyənləşdirmək.",
-                  "Kompüter proqramlarının lisenziyasını yoxlamaq.",
-                  "Müəssisənin internet sürətini ölçmək."
-            ],
-            "id": 84
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "IPv4 neçə bitdir",
-            "o": [
-                  "32 bit",
-                  "8 bit",
-                  "48 bit",
-                  "64 bit"
-            ],
-            "id": 85
-      },
-      {
-            "m": "Sağlamlıq və əməyin mühafizəsi",
-            "q": "Əmək Məcəlləsinin 216-cı maddəsi əsasən hansı öhdəlikləri müəyyən edir?",
-            "o": [
-                  "İşçilərin əməyin mühafizəsi üzrə vəzifələrini.",
-                  "İşəgötürənin vergi öhdəliklərini",
-                  "Müəssisənin maliyyə hesabatlarını.",
-                  "İşçilərin ixtisas dərəcələrinin müəyyən edilməsini."
-            ],
-            "id": 86
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Yaddaşın istehsal vahidlərinin ən kiçiyi hansıdır?",
-            "o": [
-                  "bit",
-                  "bayt",
-                  "Kilobayt",
-                  "Meqabayt"
-            ],
-            "id": 87
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "IP-ünvanlarından hansı düzgündür?",
-            "o": [
-                  "83.255.116.25",
-                  "0.233.45.258",
-                  "216.28.556.14",
-                  "54.84.93.271"
-            ],
-            "id": 88
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Şəbəkə təhlükəsizliyi – Firewall\nMüəssisənin lokal şəbəkəsinə daxil olan və oradan çıxan trafikə müəyyən edilmiş qaydalar əsasında nəzarət etmək, icazəsiz bağlantıları bloklamaq üçün hansı texnologiyadan istifadə olunur?",
-            "o": [
-                  "Firewall – şəbəkə trafikini təhlükəsizlik qaydalarına əsasən filtrləyir.",
-                  "DHCP – icazəsiz şəbəkə trafikini avtomatik şifrələyir.",
-                  "DNS – bütün zərərli proqramları kompüterdən silir.",
-                  "RAID – şəbəkəyə daxil olan paketləri analiz edərək bloklayır."
-            ],
-            "id": 89
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Windows sistemində kompüterə qoşulmuş printerin yanında sarı nida işarəsi görünür. Bu vəziyyət ən çox nəyi göstərir?",
-            "o": [
-                  "Qurğunun sürücüsü ilə bağlı problem və ya qurğunun düzgün işləməməsi ehtimalını",
-                  "Printerin yaddaşında kifayət qədər boş yer olduğunu.",
-                  "Kompüterin RAM yaddaşının avtomatik artdığını.",
-                  "Printerin şəbəkə sürətinin maksimum olduğunu."
-            ],
-            "id": 90
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Şəbəkə resurslarını təmin edən kompüter necə adlanır?",
-            "o": [
-                  "server",
-                  "kliyenti",
-                  "işçi stansiya",
-                  "terminal"
-            ],
-            "id": 91
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Kompüterin yaddaşındadır, lakin cari olaraq işlək faylın surəti hansı yaddaşda saxlanılır?",
-            "o": [
-                  "Massiv Yaddaş (HDD/SSD)",
-                  "ROM",
-                  "RAM",
-                  "Keş Yaddaşı"
-            ],
-            "id": 92
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "Kompüter şəbəkələrində topologiyaların quruluşu və məlumat ötürülməsi xüsusiyyətləri nəzərə alınmaqla, aşağıdakı vəziyyətlərdən hansında ulduz (Star) topologiyasının mərkəzi qurğusunun sıradan çıxması bütün şəbəkənin fəaliyyətini dayandırır, lakin bir kompüterin və ya ona gedən kabelin sıradan çıxması digər kompüterlərin əlaqəsinə təsir etmir?",
-            "o": [
-                  "Bütün kompüterlərin ayrıca kabel vasitəsilə mərkəzi kommutatora (Switch) qoşulduğu və məlumat mübadiləsinin həmin mərkəzi qurğu üzərindən həyata keçirildiyi topologiyada",
-                  "Bütün kompüterlərin vahid magistral kabelə qoşulduğu və məlumatların ümumi ötürmə mühitindən istifadə etdiyi topologiyada",
-                  "Hər bir kompüterin iki qonşu kompüterlə əlaqələndirildiyi və məlumatların halqa boyunca ötürüldüyü topologiyada",
-                  "Hər bir kompüterin digər bütün kompüterlərlə birbaşa əlaqəyə malik olduğu və alternativ ötürmə yollarının mövcud olduğu topologiyada"
-            ],
-            "id": 93
-      },
-      {
-            "m": "İngilis Dili (A2) — Number Systems",
-            "q": "In everyday life, humans count money, age, and objects using ten digits from 0 to 9. What is the name of this standard base-10 number system?",
-            "o": [
-                  "Decimal system",
-                  "Binary system",
-                  "Octal system",
-                  "Hexadecimal system"
-            ],
-            "id": 94
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Windows əməliyyat sisteminin əsas hissəsi nədir?",
-            "o": [
-                  "Kernel (Nüvə)",
-                  "Drayverlər",
-                  "Qovluqlar",
-                  "Proqramlar"
-            ],
-            "id": 95
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "RGB (255, 0, 0) hansı rəngi göstərir?",
-            "o": [
-                  "Qırmızı",
-                  "Yaşıl",
-                  "Mavi",
-                  "Ağ"
-            ],
-            "id": 96
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Dərindən nəfəs alıb-vermə bizim stresdə qalmağımızı fizioloji cəhətdən necə edir?",
-            "o": [
-                  "Mümkünsüz edir",
-                  "Yalnız idrakımıza təsir edir",
-                  "Heç bir təsir göstərmir",
-                  "Asanlaşdırır"
-            ],
-            "id": 97
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "Virtual şəbəkələrdə çevik seqmentləşdirmənin əsas üstünlüyü nədir?",
-            "o": [
-                  "Trafikin seqmentlərə yönləndirilməsi",
-                  "Kabel xərclərinin artması",
-                  "Şəbəkənin fiziki quruluşunun dəyişməsi",
-                  "Server sayının azalması"
-            ],
-            "id": 98
-      },
-      {
-            "m": "Şəbəkə və İKT (137 & 80 Bazası)",
-            "q": "A______is an electronic device.",
-            "o": [
-                  "computer",
-                  "monitor",
-                  "keyboard",
-                  "mouse"
-            ],
-            "id": 99
-      },
-      {
-            "m": "Proqram təminatının quraşdırılması",
-            "q": "İstifadəçi veb-saytda giriş (login) düyməsini basdıqda daxil edilən parolun verilənlər bazasındakı qeydlə yoxlanılması və istifadəçi sessiyasının təsdiqlənməsi əsasən hansı tərəfdə icra olunur?",
-            "o": [
-                  "Backend",
-                  "Frontend",
-                  "DOM ağacı",
-                  "CSS Grid"
-            ],
-            "id": 100
-      }
-];
+      { "m": "İKT", "q": "Windows 10-da ekran görüntüsü almaq üçün klaviatura qisayolun seçin", "o": ["Win + Print Screen", "Ctrl + P", "Alt + Z", "Shift + S"], "id": 1 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Şəbəkə təhlükəsizliyi – Firewall\nMüəssisənin lokal şəbəkəsinə daxil olan və oradan çıxan trafikə müəyyən edilmiş qaydalar əsasında nəzarət etmək, icazəsiz bağlantıları bloklamaq üçün hansı texnologiyadan istifadə olunur?", "o": ["Firewall – şəbəkə trafikini təhlükəsizlik qaydalarına əsasən filtrləyir.", "DHCP – icazəsiz şəbəkə trafikini avtomatik şifrələyir.", "DNS – bütün zərərli proqramları kompüterdən silir.", "RAID – şəbəkəyə daxil olan paketləri analiz edərək bloklayır."], "id": 2 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "RGB (255, 255, 255) nədir?", "o": ["Ağ", "Qara", "Boz", "Mavi"], "id": 3 },
+      { "m": "İKT", "q": "Dizayner reklam posterini həm veb-saytda, həm də çap məhsulunda istifadə etmək istəyir. Hansı yanaşma daha düzgündür?", "o": ["Ekran üçün RGB, çap üçün isə CMYK rəng modelindən istifadə etmək.", "Hər iki halda yalnız RGB istifadə etmək.", "Hər iki halda yalnız CMYK istifadə etmək.", "Hər iki halda rəng modelini nəzərə almamaq."], "id": 4 },
+      { "m": "Karyera — Karyera Planlaşdırılması və İşaxtarma", "q": "Karyera planlaşdırılmasında SWOT təhlilinin 'W' və 'O' elementləri hansılardır?", "o": ["Weaknesses (Zəif tərəflər) və Opportunities (İmkanlar)", "Wages (Əməkhaqqı) və Orders (Əmrlər)", "Workflows (İş axınları) və Offices (Ofislər)", "Warnings (Xəbərdarlıqlar) və Outlooks (Baxışlar)"], "id": 5 },
+      { "m": "İngilis Dili (A2) — Internal and External Computer Devices", "q": "Which internal component changes electricity from the wall outlet into the right power that all the parts inside the computer case need to work?", "o": ["Power Supply Unit (PSU)", "Hard Drive", "Motherboard", "Network cable"], "id": 6 },
+      { "m": "Sağlamlıq və əməyin mühafizəsi", "q": "İş yerində elektrik avadanlıqlarının torpaqlanmasının əsas məqsədi nədir?", "o": ["Elektrik sızması zamanı elektrik vurması riskini azaltmaq.", "Kompüterin prosessor sürətini artırmaq.", "İnternet bağlantısını qorumaq.", "Monitorun parlaqlığını tənzimləmək"], "id": 7 },
+      { "m": "İKT", "q": "Sosial mühəndislik hücumlarından qorunmaq üçün ən düzgün yanaşma hansıdır?", "o": ["Şəxsiyyəti və sorğunun həqiqiliyini müstəqil kanalla yoxlamaq, şübhəli keçidlərə daxil olmamaq.", "Tanış görünən bütün məktubları açmaq.", "Şifrəni telefonla tələb edən şəxslərə təqdim etmək.", "SMS vasitəsilə gələn bütün keçidlərə etibar etmək."], "id": 8 },
+      { "m": "Sağlamlıq və əməyin mühafizəsi", "q": "İşəgötürən təhlükəli avadanlıqdan istifadəni dayandırmadan işçilərdən işi davam etdirməyi tələb edir. Bu yanaşmanın əsas hüquqi problemi nədir?", "o": ["İşəgötürənin təhlükəsiz əmək şəraiti yaratmaq öhdəliyinə zidd olması.", "İşçinin iş vaxtının azaldılması.", "İşçinin məzuniyyət hüququnun pozulması.", "Müəssisənin kompüter yaddaşının azalması."], "id": 9 },
+      { "m": "Şəbəkə və İKT (137 & 80 Bazası)", "q": "Bir- icazə sarınmış iki ayrı şəkildə naqildən olan, telefon sistemlərinin təmirində istifadə olunan və çox ucuz olan kabel növü hansıdır?", "o": ["Sarınmış cütlük kabel (burrulmuş cüt kabel)", "Fiber-optik kabel", "Koaksial kabel", "Ə sas kabel"], "id": 10 },
+      { "m": "İKT", "q": "Sıxılmış arxiv faylın  uzantısını göstər", "o": [".zip", ".png", ".mp4", ".html"], "id": 11 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Brauzerdə HTML səhifəsinin elementlərinin vizual tərtibatını, rənglərini, şriftlərini və müxtəlif ekran ölçülərinə uyğunlaşmasını (responsive dizayn) hansı texnologiya təmin edir?", "o": ["CSS", "SQL", "Node.js", "REST API"], "id": 12 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "TCP protokolunu UDP protokolundan fərqləndirən əsas xüsusiyyət hansıdır?", "o": ["Məlumatların ardıcıllığını və etibarlı çatdırılmasını təmin etmək üçün əlaqə yönümlü mexanizmdən istifadə edir.", "Məlumatları yalnız lokal şəbəkə daxilində ötürür.", "Məlumatların ötürülməsində heç vaxt təkrar göndərmədən istifadə etmir.", "Yalnız simsiz şəbəkələrdə işləyir."], "id": 13 },
+      { "m": "İngilis Dili (A2) — Number Systems", "q": "Computers do not understand human words directly; they use a special number system that has only two digits: 0 and 1. What is this system called?", "o": ["Binary system (Base-2)", "Decimal system (Base-10)", "Octal system (Base-8)", "Hexadecimal system (Base-16)"], "id": 14 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Bir şirkətin Bakı, Gəncə və İstanbul şəhərlərində yerləşən filialları vahid korporativ şəbəkədə birləşdirilib. Bu əlaqəni təmin edən şəbəkə növü hansıdır", "o": ["WAN – böyük coğrafi ərazilərdə yerləşən şəbəkələri birləşdirən geniş ərazi şəbəkəsidir.", "PAN – yalnız bir şəxsin şəxsi cihazlarını birləşdirən şəbəkədir.", "LAN – yalnız bir otaq daxilində işləyən şəbəkədir.", "CAN – yalnız bir kompüterin daxili komponentlərini birləşdirən şəbəkədir."], "id": 15 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Autentifikasiya Təhlükəsizliyi və Brauzer Hücum vektorları.İstifadəçi sessiyasını idarə etmək üçün JWT(JSON Web Token) tokeninin brauzerdə localStorage əvəzinə HttpOnly, Secure an SameSite=Strict bayraqlı Cookie-də saxlanılmasının əsas arxitektur səbəbi nədir?", "o": ["HttpOnly bayrağı tokenin JavaScript (document.cookie) vasitəsilə oxumasının qarşısını alaraq XSS(Cross-Site Scripting) hücumları zamanı tokenin oğurlanmasını əngəlləyir, SameSite isə CSRF(Cross-Site Request Forgery) riskini minimuma endirir.", "localStorage yalnız 5 KB məlumat saxlaya bildiyi üçün böyük həcmli JWT tokenləri oraya yerləşmir", "Cookie-lər server tərəfində simmetrik şifrələndiyi üçün HTTPS protokoluna ehtiyac qalmır", "localStorage hər HTTP sorğusunda avtomatk olaraq Authorization  başlığına (header əlavə olunduğu üçün şəbəkə trafikini yükləyir."], "id": 16 },
+      { "m": "Şəbəkə və İKT (137 & 80 Bazası)", "q": "Kompüterə şəbəkə kabelinin qoşulmasını və məlumat idarəsini təmin edən aparat nədir?", "o": ["Şəbəkə Kartı (NIC)", "Səs Kartı", "Printer", "Monitor"], "id": 17 },
+      { "m": "Karyera — Müəssisə və İdarəetmə", "q": "Müəssisələrin idarə edilməsində KPI (Əsas Performans Göstəriciləri) tətbiqinin məqsədi nədir?", "o": ["Hər bir şöbənin və əməkdaşın fəaliyyətini konkret, ölçülə bilən meyarlarla qiymətləndirmək və nəticəyönümlü iş mühiti formalaşdırmaq.", "Əməkdaşların fəaliyyətini heç bir meyar olmadan qiymətləndirmək.", "Müəssisədə rəqəmsallaşma və innovasiyaları dayandırmaq.", "İşçilərin rəy və təkliflərini dinləməyi tam ləğv etmək."], "id": 18 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Windows normal rejimdə açılarkən sürücü və ya proqram konfliktinə görə problemlər yaranır. Sistemi minimum sayda sürücü və xidmətlə başladaraq nasazlığı araşdırmaq üçün hansı rejim seçilməlidir?", "o": ["Safe Mode.", "Sleep Mode.", "Hibernate Mode.", "Airplane Mode."], "id": 19 },
+      { "m": "İngilis Dili (A2) — Internal and External Computer Devices", "q": "Which external output device looks like a television screen and shows you pictures, videos, text, and everything you are doing on the computer?", "o": ["Monitor", "Mouse", "Microphone", "Processor"], "id": 20 },
+      { "m": "Sağlamlıq və əməyin mühafizəsi", "q": "İşəgötürən işçilərə təhlükəsizlik qaydalarını izah edir, lakin qoruyucu vasitələri təmin etmir. Bu halda hansı nəticə doğrudur?", "o": ["Təhlükəsizlik üzrə öhdəliklər yalnız təlimatlandırma ilə məhdudlaşmır; tələb olunan təhlükəsiz şərait və vasitələr də təmin edilməlidir.", "Təlimat keçirildiyinə görə bütün öhdəliklər yerinə yetirilmiş sayılır.", "Qoruyucu vasitələr yalnız işçinin şəxsi seçiminə bağlıdır.", "Bu məsələ əmək qanunvericiliyinə aid deyil."], "id": 21 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "RGB (255, 0, 0) hansı rəngi göstərir?", "o": ["Qırmızı", "Yaşıl", "Mavi", "Ağ"], "id": 22 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Mesh topologiyasında əlaqə sayı çox olur, səbəb?", "o": ["Hər cihaz bir-birinə bağlıdır", "Tək kabel", "Router yoxdur", "Switch yoxdur"], "id": 23 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "İstifadəçi brauzerin ünvan sətrinə www.example.com yazır. Kompüter həmin domen adına uyğun IP ünvanını müəyyən etmək üçün hansı xidmətdən istifadə edir?", "o": ["DNS – domen adlarını IP ünvanlarına çevirmək üçün istifadə olunur.", "DHCP – domen adlarını MAC ünvanlarına çevirmək üçün istifadə olunur.", "FTP – domen adlarını IP ünvanlarına çevirmək üçün istifadə olunur.", "SMTP – domen adlarını şəbəkə ünvanlarına çevirmək üçün istifadə olunur."], "id": 24 },
+      { "m": "Şəbəkə və İKT (137 & 80 Bazası)", "q": "İnternetdə məlumatların idarə olunması protokoludur:", "o": ["ICMP (Internet Control Message Protocol)", "TCP (Transfer Control Protocol)", "IP (Internet protocol)", "UDP (User Datagram Protocol)"], "id": 25 },
+      { "m": "İKT", "q": "Ən çox hansı istifadəçi hədəfdir?", "o": ["Təcrübəsiz", "Pro dizayner", "Ofis meneceri", "Konstruktor"], "id": 26 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Prosessor tez-tez istifadə etdiyi məlumatları daha sürətli əldə etmək üçün keş yaddaşından istifadə edir. L1, L2 və L3 keş yaddaşları ilə bağlı hansı fikir doğrudur", "o": ["L1 ən sürətli və ən kiçik tutumlu keş yaddaşıdır, L3 isə nisbətən böyük tutuma malikdir və L1-dən yavaşdır.", "L3 keş yaddaşı həmişə L1-dən daha sürətlidir və daha kiçik tutuma malikdir.", "Keş yaddaşı yalnız kompüter söndürüldükdə məlumatları qorumaq üçün istifadə edilir.", "Keş yaddaşı əməliyyat sisteminin quraşdırıldığı əsas yaddaş qurğusudur."], "id": 27 },
+      { "m": "Şəbəkə və İKT (137 & 80 Bazası)", "q": "Yanğın zamanı hansı nömrələrə zəng edilir?", "o": ["112 və 101", "003 və 104", "100 və 105", "114 və 199"], "id": 28 },
+      { "m": "Karyera — Yumşaq Bacarıqlar (Soft Skills)", "q": "Yumşaq bacarıqlar (Soft skills) sərt bacarıqlardan (Hard skills) nə ilə fərqlənir?", "o": ["Ünsiyyət, komanda işi, EQ və problem həlletmə kimi bütün peşə sahələri üçün universal əhəmiyyət daşıyan şəxsi və sosial keyfiyyətlər toplusudur.", "Yalnız proqramlaşdırma dillərini və texniki alətləri bilməyi ifadə edir.", "Yalnız fiziki güc tələb edən istehsalat sahələrinə aiddir.", "Yalnız mühasibat uçotu və riyazi hesablamalarla məhdudlaşır."], "id": 29 },
+      { "m": "İKT", "q": "Klaster ölçüsünün böyük seçilməsinin əsas mənfi cəhəti hansıdır?", "o": ["Kiçik fayllarda istifadə olunmayan disk sahəsinin artması.", "Faylların avtomatik silinməsi.", "Operativ yaddaşın azalması.", "Prosessorun sürətinin aşağı düşməsi."], "id": 30 },
+      { "m": "Şəbəkə və İKT (137 & 80 Bazası)", "q": "Kompüter arxasında işləyən biləklərdə və qollarda ağrıların səbəbləri nə ola bilər?", "o": ["Bilək qeyri-düzgün iqtisadi və ya təkrarlanan elektrik enerjisi", "Klaviaturanın rəngi", "Ayaqların yerə basmaması", "Monitorun aşağı olması"], "id": 31 },
+      { "m": "Sağlamlıq və əməyin mühafizəsi", "q": "İş yerində işıqlandırmanın qeyri-kafi olması hansı riskə səbəb ola bilər?", "o": ["Göz yorğunluğuna, görmə gərginliyinə və iş zamanı səhvlərin artmasına.", "Prosessorun hesablama sürətinin artmasına.", "Kompüterin yaddaş tutumunun azalmasına", "Şəbəkə protokollarının dəyişməsinə."], "id": 32 },
+      { "m": "Karyera — Müəssisə və İdarəetmə", "q": "Dövlət müəssisələrinin əsas fəaliyyət məqsədi nədir?", "o": ["Strateji sahələrin (energetika, nəqliyyat, kommunikasiya, müdafiə və s.) təminatı, ictimai xidmətlərin göstərilməsi və dövlətin sosial-iqtisadi siyasətinin icrası.", "Yalnız ayrı-ayrı fiziki şəxslərin şəxsi kommersiya mənfəətini artırmaq.", "Dövlət nəzarəti və auditindən tam kənar fəaliyyət göstərmək.", "Xüsusi sahibkarın şəxsi kapitalı hesabına idarə olunmaq."], "id": 33 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "CMYK hansı sahədə daha çox istifadə olunur?", "o": ["Çap işlərində", "Video montajda", "Oyunlarda", "Veb dizaynda"], "id": 34 },
+      { "m": "Sağlamlıq və əməyin mühafizəsi", "q": "Əmək Məcəlləsinin 216-cı maddəsi əsasən hansı öhdəlikləri müəyyən edir?", "o": ["İşçilərin əməyin mühafizəsi üzrə vəzifələrini.", "İşəgötürənin vergi öhdəliklərini", "Müəssisənin maliyyə hesabatlarını.", "İşçilərin ixtisas dərəcələrinin müəyyən edilməsini."], "id": 35 },
+      { "m": "Şəbəkə və İKT (137 & 80 Bazası)", "q": "Şəbəkədə birgə iş üçün nəzərdə tutulmuş şəbəkə protokolları ailəsi hansıdır?", "o": ["TCP/IP", "SMTP", "HTTP", "ISMP"], "id": 36 },
+      { "m": "İngilis Dili (A2) — Internal and External Memory", "q": "Which round, flat external optical disc can store around 700 MB of music or data and is read by a laser inside a disc drive?", "o": ["CD (Compact Disc)", "SSD", "CPU", "RAM"], "id": 37 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Real vaxt rejimində video yayımı həyata keçirən tətbiqdə bəzi paketlərin itirilməsi mümkündür, lakin gecikmənin minimum olması vacibdir. Hansı nəqliyyat protokolu bu məqsəd üçün daha uyğun ola bilər?", "o": ["UDP – bağlantı yaratmadan məlumat ötürür və TCP ilə müqayisədə daha az əlavə nəzarət mexanizminə malikdir.", "TCP – hər bir paketin çatdırılmasını təsdiqləmədən ötürür", "FTP – real vaxt rejimində məlumat paketlərini marşrutlaşdırır.", "SMTP – video məlumatlarını ötürmək üçün nəzərdə tutulmuş nəqliyyat protokoludur."], "id": 38 },
+      { "m": "Karyera — Karyera Planlaşdırılması və İşaxtarma", "q": "Karyeranın əsas növlərindən olan 'üfüqi (horizontal) karyera' nə deməkdir?", "o": ["Vəzifə səviyyəsi dəyişmədən yeni bilik və bacarıqların mənimsənilməsi, daha mürəkkəb layihələrin icrası və ya başqa sahə üzrə ixtisaslaşma.", "Təşkilat daxilində yalnız direktor vəzifəsinə yüksəliş.", "Peşəkar fəaliyyətin və öyrənmənin tam dayandırılması.", "Yalnız əməkhaqqının azaldılması."], "id": 39 },
+      { "m": "Sağlamlıq və əməyin mühafizəsi", "q": "Kompüter laboratoriyasında elektrik uzadıcılarına normadan artıq sayda cihaz qoşulub. Bu vəziyyətin əsas təhlükəsi nədir?", "o": ["Elektrik xəttinin həddindən artıq yüklənməsi, qızma və yanğın riskinin yaranması.", "Kompüterin ekran ölçüsünün böyüməsi", "Faylların avtomatik sıxılması", "Əməliyyat sisteminin yenilənməsi."], "id": 40 },
+      { "m": "İngilis Dili (A2) — Internal and External Computer Devices", "q": "All internal parts of a computer—such as the processor, memory sticks, and graphics card—are connected to one large main circuit board inside the case. What is its name?", "o": ["Motherboard", "Hard Disk", "Printer", "Scanner"], "id": 41 },
+      { "m": "Karyera — Müəssisə və İdarəetmə", "q": "Özəl müəssisələr hansı təşkilati-hüquqi formalarda fəaliyyət göstərə bilər?", "o": ["Fərdi sahibkarlıq, Məhdud Məsuliyyətli Cəmiyyət (MMC), Səhmdar Cəmiyyət (ASC, QSC) və digər formalarda.", "Yalnız dövlət nazirliyi və icra hakimiyyəti formasında.", "Yalnız bələdiyyə orqanı formasında.", "Yalnız qeyri-hökumət təşkilatı (QHT) formasında."], "id": 42 },
+      { "m": "İKT", "q": "Sistem bərpası üçün nə lazımdır?", "o": ["Backup", "Şrift", "Rəsm", "Zoom"], "id": 43 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Məlumatların etibarlılığını artırmaq üçün iki diskdə eyni məlumatların saxlanılması tələb olunur. Bu məqsədlə hansı RAID səviyyəsi istifadə edilir?", "o": ["RAID 1 – məlumatların güzgülənməsi (Mirroring).", "RAID 0 – məlumatların disklər arasında bölüşdürülməsi.", "RAID 5 – məlumatların paritet informasiyası ilə saxlanılması.", "RAID 6 – ikiqat paritet informasiyasından istifadə."], "id": 44 },
+      { "m": "Karyera — Karyera Planlaşdırılması və İşaxtarma", "q": "SMART metoduna əsasən 'İngilis dilini öyrənmək' əvəzinə 'İngilis dilində B2 səviyyəsinə çatmaq' hansı meyara uyğun nümunədir?", "o": ["Specific (Konkret)", "Threats (Təhdidlər)", "Delegation (Səlahiyyətlərin bölüşdürülməsi)", "Incubation (İnkubasiya)"], "id": 45 },
+      { "m": "Şəbəkə və İKT (137 & 80 Bazası)", "q": "Kompüterin bütün əsas komponentlərini (CPU, RAM, portlar) birləşdirən əsas elektron lövhə nədir?", "o": ["Ana Plata (Ana plata)", "Monitor", "Şəbəkə Kabeli", "Səs Kartı"], "id": 46 },
+      { "m": "Sağlamlıq və əməyin mühafizəsi", "q": "Kompüter laboratoriyasında işçi elektrik naqilinin izolyasiyasının zədələndiyini aşkar edir. Bu zaman əməyin mühafizəsi baxımından ən düzgün davranış hansıdır?", "o": ["Avadanlığın istifadəsini dayandırmaq, təhlükəli sahəyə müdaxiləni məhdudlaşdırmaq və məsul şəxsə məlumat vermək.", "Naqili izolyasiya lentilə örtərək işi davam etdirmək.", "Nasazlığı yalnız iş günü bitdikdən sonra bildirmək.", "Avadanlığı aşağı güclə işlətmək."], "id": 47 },
+      { "m": "Sağlamlıq və əməyin mühafizəsi", "q": "Əməyin mühafizəsi sisteminin əsas məqsədi hansıdır?", "o": ["İşçilərin həyatını və sağlamlığını qorumaq, istehsalat xəsarətlərinin və peşə xəstəliklərinin qarşısını almaq.", "Yalnız müəssisənin gəlirlərini artırmaq.", "İşçilərin iş saatlarını artırmaq.", "Kompüterlərin texniki göstəricilərini yüksəltmək."], "id": 48 },
+      { "m": "Şəbəkə və İKT (137 & 80 Bazası)", "q": "Təqdimat səviyyəsinin funksiyası hansılardır?", "o": ["Kodlaşdırma və format çevrilməsi", "Kabel kəsintisi", "Giriş icazəsi", "Printer idarəsi"], "id": 49 },
+      { "m": "İKT", "q": "Ransomware hücumuna məruz qalmış kompüterdə fayllar açılmır və onların uzantıları dəyişdirilib. Bu vəziyyət nəyi göstərir?", "o": ["Faylların şifrələnmiş və əlçatmaz vəziyyətə gətirilmiş ola biləcəyini.", "Faylların avtomatik sıxıldığını.", "Kompüterin yaddaşının genişləndirildiyini.", "Monitorun təsvir ölçüsünün dəyişdiyini."], "id": 50 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "İstifadəçi veb-saytda giriş (login) düyməsini basdıqda daxil edilən parolun verilənlər bazasındakı qeydlə yoxlanılması və istifadəçi sessiyasının təsdiqlənməsi əsasən hansı tərəfdə icra olunur?", "o": ["Backend", "Frontend", "DOM ağacı", "CSS Grid"], "id": 51 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "DPI və PPI arasındakı fərq nədir?", "o": ["DPI çap, PPI ekran üçün istifadə olunur", "Eyni anlayışdır", "DPI video üçündür", "PPI printer üçündür"], "id": 52 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Kompüterdə prosessorun (CPU) və operativ yaddaşın (RAM) qarşılıqlı fəaliyyəti ilə bağlı hansı fikir doğrudur?", "o": ["CPU əmrləri icra edir və məlumatları emal edir, RAM isə işləyən proqram və məlumatları müvəqqəti saxlayır.", "CPU məlumatları daimi saxlayır, RAM isə bütün hesablama əməliyyatlarını yerinə yetirir.", "RAM əmrləri icra edir, CPU isə yalnız məlumatları yaddaşa ötürür.", "CPU yalnız xarici yaddaş qurğuları ilə işləyir, RAM isə məlumatları çap edir."], "id": 53 },
+      { "m": "Karyera — Yumşaq Bacarıqlar (Soft Skills)", "q": "Emosional intellekt (EQ) iş mühitində hansı bacarığı ifadə edir?", "o": ["Öz emosiyalarını tanımaq və idarə etmək, eyni zamanda həmkarların və müştərilərin hisslərini başa düşərək empatiya qurmaq.", "Yalnız tapşırıqları son tarixdən gec təhvil vermək.", "Komanda üzvlərinin fikirlərini dinləmədən qərar vermək.", "Yalnız texniki cədvəl və düsturları əzbərləmək."], "id": 54 },
+      { "m": "Şəbəkə və İKT (137 & 80 Bazası)", "q": "Yaddaşın istehsal vahidlərinin ən kiçiyi hansıdır?", "o": ["bit", "bayt", "Kilobayt", "Meqabayt"], "id": 55 },
+      { "m": "İngilis Dili (A2) — Number Systems", "q": "In the binary number system, a single digit (either 0 or 1) is the smallest unit of digital information in a computer. What is this unit called?", "o": ["Bit", "Byte", "Kilobyte", "Megabyte"], "id": 56 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "SSD və RAM yaddaş qurğularının əsas fərqi hansı variantda düzgün izah edilmişdir?", "o": ["SSD məlumatları enerji kəsildikdə də saxlayır, RAM isə enerji kəsildikdə müvəqqəti məlumatları itirir.", "SSD yalnız müvəqqəti məlumat saxlayır, RAM isə məlumatları daimi qoruyur.", "Hər iki yaddaş növü enerji kəsildikdə bütün məlumatları itirir", "RAM məlumatları daimi saxlayır, SSD isə yalnız proqramların icrası üçün istifadə olunur."], "id": 57 },
+      { "m": "Şəbəkə və İKT (137 & 80 Bazası)", "q": "CMD (Command Prompt) əmr sətirində cari şəbəkə sazlamalarını (IP ünvan, Subnet mask, Gateway) yoxlamaq üçün istifadə olunan faydalı əmr hansıdır?", "o": ["ipconfig", "ping", "netstat", "tracert"], "id": 58 },
+      { "m": "İKT", "q": "İstifadəçiyə saxta bank səhifəsinə yönləndirən elektron məktub göndərilir. Məqsəd onun giriş məlumatlarını əldə etməkdir. Bu hansı hücum növüdür?", "o": ["Phishing", "Brute Force", "Spoofing", "Vishing"], "id": 59 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Prosessorun keş yaddaşının (Cache Memory) əsas funksiyası nədir?", "o": ["Prosessorun tez-tez istifadə etdiyi məlumat və əmrlərə daha sürətli çıxışını təmin etmək.", "Kompüterdə bütün faylların ehtiyat nüsxəsini yaratmaq", "Operativ yaddaşın fiziki tutumunu artırmaq.", "Kompüterin elektrik enerjisini tənzimləmək."], "id": 60 },
+      { "m": "Şəbəkə və İKT (137 & 80 Bazası)", "q": "Virtual şəbəkələrdə məhsuldarlığın artma səbəbi", "o": ["Magistralda genişyayım trafikinin azalması", "Kabel dəyişməsi", "Tək xəttlə işləmək", "Serverlərin çox olması"], "id": 61 },
+      { "m": "İngilis Dili (A2) — Number Systems", "q": "In everyday life, humans count money, age, and objects using ten digits from 0 to 9. What is the name of this standard base-10 number system?", "o": ["Decimal system", "Binary system", "Octal system", "Hexadecimal system"], "id": 62 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Bir şirkətin Bakıdakı ofisi ilə xarici ölkədə yerləşən filialı arasında məlumat ötürülməsi zamanı gecikmə yüksəkdir. Bu vəziyyətin əsas səbəblərindən biri hansıdır?", "o": ["Böyük coğrafi məsafə, ötürmə marşrutları və aralıq şəbəkə qurğuları gecikməni artıra bilər.", "WAN şəbəkələrində məlumatlar heç vaxt paketlərə bölünmür.", "LAN şəbəkəsində MAC ünvanlarının mövcud olmaması.", "WAN şəbəkələrində router qurğularının istifadə edilməməsi."], "id": 63 },
+      { "m": "İngilis Dili (A2) — Internal and External Memory", "q": "Which modern internal storage device has no moving parts, reads and writes files very quickly, and saves your operating system and personal data permanently?", "o": ["SSD (Solid State Drive)", "RAM stick", "Monitor", "Keyboard"], "id": 64 },
+      { "m": "Karyera — Müəssisə və İdarəetmə", "q": "Müəssisə anlayışının əsas mahiyyəti hansı variantda düzgün verilmişdir?", "o": ["İctimai tələbatın ödənilməsi və mənfəət (gəlir) əldə edilməsi məqsədilə məhsul istehsal edən, iş görən və ya xidmət göstərən müstəqil təsərrüfat subyektidir.", "Yalnız mənfəət güdməyən qeyri-kommersiya ictimai birliyidir.", "Yalnız dövlət orqanlarından ibarət inzibati idarədir.", "Heç bir iqtisadi və kommersiya funksiyası olmayan qurumdur."], "id": 65 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Kompüterdə eyni vaxtda bir neçə proqram işlədilir. RAM yaddaşının həcmi artırıldıqda sistemin məhsuldarlığına təsir edən əsas amil hansıdır?", "o": ["Eyni vaxtda daha çox proqram və məlumatın operativ yaddaşda saxlanılmasına imkan yaranır, diskə müraciət ehtiyacı azala bilər.", "Prosessorun takt tezliyi avtomatik olaraq artır.", "Daimi yaddaş qurğusunun (SSD) fiziki tutumu genişlənir", "Videokartın qrafik emal sürəti mütləq iki dəfə artır."], "id": 66 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "LAN şəbəkəsinin xüsusiyyətləri\nBir müəssisənin eyni binasında yerləşən 40 kompüter, printer və server vahid şəbəkədə birləşdirilib. Bu şəbəkənin əsas xüsusiyyəti hansıdır?", "o": ["Məhdud coğrafi ərazidə qurulan və lokal resursların paylaşılmasını təmin edən LAN şəbəkəsidir.", "Yalnız simsiz rabitə vasitəsilə işləyən qlobal şəbəkədir.", "Müxtəlif ölkələrdə yerləşən şəbəkələri birləşdirən WAN şəbəkəsidir.", "Yalnız simsiz rabitə vasitəsilə işləyən qlobal şəbəkədir."], "id": 67 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Windows sistemində IP ünvanı, alt şəbəkə maskası və standart şlüz haqqında ətraflı məlumat əldə etmək üçün hansı əmr istifadə olunur?", "o": ["ipconfig /all", "format C:", "taskkill /im explorer.exe", "diskpart clean"], "id": 68 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Kompüter şəbəkələrində topologiyaların quruluşu və məlumat ötürülməsi xüsusiyyətləri nəzərə alınmaqla, aşağıdakı vəziyyətlərdən hansında ulduz (Star) topologiyasının mərkəzi qurğusunun sıradan çıxması bütün şəbəkənin fəaliyyətini dayandırır, lakin bir kompüterin və ya ona gedən kabelin sıradan çıxması digər kompüterlərin əlaqəsinə təsir etmir?", "o": ["Bütün kompüterlərin ayrıca kabel vasitəsilə mərkəzi kommutatora (Switch) qoşulduğu və məlumat mübadiləsinin həmin mərkəzi qurğu üzərindən həyata keçirildiyi topologiyada", "Bütün kompüterlərin vahid magistral kabelə qoşulduğu və məlumatların ümumi ötürmə mühitindən istifadə etdiyi topologiyada", "Hər bir kompüterin iki qonşu kompüterlə əlaqələndirildiyi və məlumatların halqa boyunca ötürüldüyü topologiyada", "Hər bir kompüterin digər bütün kompüterlərlə birbaşa əlaqəyə malik olduğu və alternativ ötürmə yollarının mövcud olduğu topologiyada"], "id": 69 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Müəssisə öz daxili məlumat sistemini yalnız əməkdaşları üçün əlçatan edir, lakin müəyyən məlumatları tərəfdaş şirkətlərlə də təhlükəsiz paylaşmaq istəyir. Bu halda hansı yanaşma düzgündür?", "o": ["Daxili sistem Intranet, səlahiyyət verilmiş tərəfdaşlara açılan məhdud giriş isə Extranet adlanır.", "Hər iki sistem yalnız internet provayderləri tərəfindən idarə olunur.", "Intranet yalnız qlobal internetə açıq olur, Extranet isə tamamilə oflayn işləyir.", "Intranet və Extranet eyni anlayışdır və aralarında fərq yoxdur."], "id": 70 },
+      { "m": "Şəbəkə və İKT (137 & 80 Bazası)", "q": "Windows əməliyyat sistemində IP ünvanı və DNS parametrlərini əl ilə idarə etmək üçün hansı bölmədən istifadə olunur?", "o": ["Network and Sharing Center / Adapter Settings", "Firewall & Network Protection", "User Accounts", "Display Settings"], "id": 71 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Windows əməliyyat sistemində yeni proqram quraşdırıldıqdan sonra sistemdə problemlər yaranıb. İstifadəçi şəxsi sənədlərini silmədən əvvəlki sistem vəziyyətinə qayıtmaq istəyir. Hansı vasitə daha uyğundur?", "o": ["System Restore vasitəsilə əvvəlki bərpa nöqtəsinə qayıtmaq.", "Disk Cleanup vasitəsilə bütün sistem fayllarını silmək.", "Task Manager vasitəsilə bütün istifadəçi hesablarını bağlamaq.", "Device Manager vasitəsilə bütün qurğuları deaktiv etmək."], "id": 72 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Müəssisədəki LAN şəbəkəsinin internetə çıxışını təmin etmək və müxtəlif IP şəbəkələri arasında məlumat paketlərini ötürmək tələb olunur. Hansı qurğu əsas funksiyanı yerinə yetirir?", "o": ["Router – müxtəlif IP şəbəkələri arasında paketləri marşrutlaşdırır.", "Switch – müxtəlif şəbəkələr arasında IP marşrutlarını avtomatik müəyyənləşdirir.", "Repeater – IP ünvanlarını paylayır.", "Hub – məlumat paketlərinin ən optimal marşrutunu seçir."], "id": 73 },
+      { "m": "Karyera — Kreativlik və Beyin Həmləsi", "q": "Yaradıcı prosesdə 'inkubasiya' (düşüncənin yetişməsi) mərhələsinin mahiyyəti nədir?", "o": ["Məsələnin arxa planda analiz olunması və beynin fərqli assosiasiyalar qurması üçün vaxt və zehni sərbəstlik verilməsi.", "İrəli sürülən ilk ideyanın dərhal tənqid edilərək rədd olunması.", "Layihənin yalnız maliyyə və vergi xərclərinin hesablanması.", "Namizədlərlə işə qəbul müsahibəsinin keçirilməsi."], "id": 74 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Windows əməliyyat sistemində proqram cavab vermədikdə və istifadəçi onu bağlaya bilmədikdə hansı əməliyyat daha məqsədəuyğundur?", "o": ["Task Manager vasitəsilə həmin proqramın prosesini End Task əmri ilə dayandırmaq.", "Disk Management vasitəsilə sistem diskini deaktiv etmək.", "Device Manager vasitəsilə prosessoru söndürmək.", "Disk Cleanup vasitəsilə proqramın prosesini silmək."], "id": 75 },
+      { "m": "Şəbəkə və İKT (137 & 80 Bazası)", "q": "Şəbəkənin əsas parametrlərinin təyini üçün idarəetmə panelində hansı bölmədən istifadə etmək olar?", "o": ["Şəbəkə və İnternet (Şəbəkə və İnternet)", "Cihazlar", "Proqramlar", "Təhlükəsizlik mərkəzi"], "id": 76 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Qrafik prosessorun (GPU-Graphics Processing Unit) əsas vəzifəsi hansı variantda düzgün göstərilmişdir?", "o": ["Çoxsaylı  nüvələr hesabına paralel riyazi hesablamalar apararaq vektor və həndəsi məlumatları rast təsvirlərə (piksellərə) çevirmək və kadrların render prosesini sürətləndirmək.", "Əməliyyat sisteminin nüvə proseslərini idarə etmək, giriş-çıxış qurğuları arasında kəsilmələri tənzimləmək və ardıcıl məntiqi əməliyyatları yüksək tezliklə yerinə yetirmək.", "Sistemin müvəqqəti emal olunan maşın kodlarını və aktiv tətbiqlərin verilənlərini enerji kəsilənə qədər yüksək sürətdə buferləşdirərək saxlamaq.", "Rəqəmsal audio siqnalları analoq dalğalara çevirmək və şifrələnmiş şəbəkə paketlərinin marşrutlaşdırılmasını aparat səviyyəsində təmin etmək."], "id": 77 },
+      { "m": "Karyera — Kreativlik və Beyin Həmləsi", "q": "Beyin həmləsinin ilkin mərhələsində hansı qayda əsas götürülür?", "o": ["İlkin mərhələdə tənqidə yox demək — irəli sürülən heç bir ideya dərhal rədd edilməməli və tənqid olunmamalıdır.", "Yalnız ən az xərc tələb edən ideyalar qeyd olunmalıdır.", "Həmkarların ideyalarını birləşdirmək və inkişaf etdirmək qəti qadağandır.", "Sessiya vaxt məhdudiyyəti olmadan və mövzudan kənar aparılır."], "id": 78 },
+      { "m": "İngilis Dili (A2) — Internal and External Memory", "q": "Which type of fast internal memory holds the programs and files you are using right now, but loses all data when you turn off the computer?", "o": ["RAM (Random Access Memory)", "USB Flash Drive", "DVD Disc", "External Hard Drive"], "id": 79 },
+      { "m": "Karyera — Müəssisə və İdarəetmə", "q": "'Müəssisə' və 'Təşkilat' anlayışları arasındakı əsas fərq nədir?", "o": ["'Təşkilat' daha geniş anlayışdır (qeyri-kommersiya qurumlarını və dövlət orqanlarını da əhatə edir), müəssisə isə əsasən təsərrüfat-istehsal, iş və ya xidmət subyektidir.", "Heç bir məna fərqi yoxdur və hər ikisi yalnız xeyriyyə fondlarını bildirir.", "Müəssisə yalnız beynəlxalq qurumlara, təşkilat isə yalnız kiçik dükanlara deyilir.", "Təşkilat yalnız mənfəət güdən kommersiya qurumlarını əhatə edir."], "id": 80 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Təsvirin ölçüləri 3 düym ölçüsündə. Realıqda neçə santımetrdir?", "o": ["7,62 sm", "8,62 sm", "6,72 sm", "5,72 sm"], "id": 81 },
+      { "m": "Şəbəkə və İKT (137 & 80 Bazası)", "q": "Verilənlərdən hansı İP ünvan ola bilməz?", "o": ["104.258.76.185", "192.24.74", "127.0.0.1", "68.32.128.249"], "id": 82 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Star topologiyasında hansı qurğu əsasdır?", "o": ["Switch", "Router", "Hub", "Navigator"], "id": 83 },
+      { "m": "Sağlamlıq və əməyin mühafizəsi", "q": "İT laboratoriyasında yanğınsöndürmə vasitələrinin mövcud olmasının əsas məqsədi nədir?", "o": ["Yanğın təhlükəsi zamanı müvafiq qaydalara uyğun ilkin müdaxilə imkanını təmin etmək.", "Elektrik avadanlıqlarının sürətini artırmaq.", "Otağın temperaturunu daimi azaltmaq.", "Kompüterlərin tozlanmasının qarşısını almaq."], "id": 84 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "2 düym neçə sm-dir?", "o": ["5,08 sm", "8,05 sm", "5 sm", "5,05 sm"], "id": 85 },
+      { "m": "İKT", "q": "RGB modelindən CMYK modelinə keçidin əsas səbəbi nədir?", "o": ["Ekran üçün nəzərdə tutulmuş rəng modelini çap texnologiyasına uyğunlaşdırmaq.", "Şəklin piksel sayını artırmaq.", "Faylın ölçüsünü mütləq sıfıra endirmək.", "Şəklin ölçülərini dəyişmək."], "id": 86 },
+      { "m": "Sağlamlıq və əməyin mühafizəsi", "q": "Əməyin mühafizəsi üzrə təlimatlandırmanın əsas funksiyası hansıdır?", "o": ["İşçiləri təhlükələr, təhlükəsiz iş üsulları və fövqəladə hallarda davranış qaydaları ilə tanış etmək.", "İşçilərin əməkhaqqını müəyyənləşdirmək.", "Kompüter proqramlarının lisenziyasını yoxlamaq.", "Müəssisənin internet sürətini ölçmək."], "id": 87 },
+      { "m": "İKT", "q": "Brauzerdə açılan tab bağlamaq üçün olan kombinasıyanı göstər", "o": ["Ctrl + W", "Ctrl + P", "Ctrl + J", "Alt + W"], "id": 88 },
+      { "m": "Şəbəkə və İKT (137 & 80 Bazası)", "q": "A- sinfi yanğınlara nələr aiddir?", "o": ["Bərk materiallar", "Elektrik avadanlıqları", "Qazlar", "Maye yanacaqlar"], "id": 89 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Windows sistemində müəyyən xidmətin (Service) avtomatik başlaması, lakin istifadəçinin həmin xidməti müvəqqəti dayandırmaq istəməsi halında hansı bölmədən istifadə edilməlidir?", "o": ["Services (services.msc) bölməsindən xidməti seçərək Stop əmrini vermək.", "Disk Management vasitəsilə sistem bölməsini silmək.", "File Explorer vasitəsilə Windows qovluğunu adlandırmaq.", "File Explorer vasitəsilə Windows qovluğunu adlandırmaq."], "id": 90 },
+      { "m": "Karyera — Müəssisə və İdarəetmə", "q": "Dövlət və özəl müəssisələrin maliyyə riski baxımından əsas fərqi nədir?", "o": ["Özəl müəssisələrdə bazar və maliyyə riski tamamilə sahibkarın və müəssisənin üzərinə düşür, dövlət müəssisələrində isə dövlət tənzimləməsi və dəstəyi ilə bölüşdürülür.", "Hər iki müəssisə növündə maliyyə riski xarici investorlara ötürülür.", "Heç bir müəssisə növündə iqtisadi və maliyyə riski mövcud deyil.", "Özəl müəssisələrin bütün maliyyə itkilərini dövlət büdcəsi ödəyir."], "id": 91 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Bir kompüterin IP ünvanı 192.168.10.25, alt şəbəkə maskası isə 255.255.255.0-dır. Bu şəbəkədə kompüterin şəbəkə ünvanı hansıdır?", "o": ["192.168.10.0", "192.168.10.25", "192.168.0.0", "255.255.255.0"], "id": 92 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Aşağıdakı fikirlərdən hansı LAN və WAN şəbəkələri arasındakı əsas fərqi düzgün ifadə edir?", "o": ["LAN məhdud coğrafi ərazini, WAN isə daha geniş coğrafi əraziləri əhatə edir.", "LAN yalnız optik kabellə, WAN isə yalnız simsiz texnologiya ilə işləyir.", "LAN internet tələb edir, WAN isə internetdən istifadə edə bilməz.", "LAN yalnız serverlərdən, WAN isə yalnız fərdi kompüterlərdən ibarət olur."], "id": 93 },
+      { "m": "Sağlamlıq və əməyin mühafizəsi", "q": "İşçi təhlükəsizlik təlimatında göstərilən qaydaları pozaraq avadanlıqdan təyinatı üzrə istifadə etmir. Bu halda hansı prinsip pozulur?", "o": ["İşçinin əməyin mühafizəsi qaydalarına riayət etmək vəzifəsi.", "İşəgötürənin vergi ödəmək vəzifəsi.", "İşçinin məzuniyyət hüququ.", "Müəssisənin maliyyə hesabatı prinsipi."], "id": 94 },
+      { "m": "Karyera — Kreativlik və Beyin Həmləsi", "q": "Yaradıcı prosesin ardıcıl mərhələləri hansı variantda düzgün göstərilmişdir?", "o": ["Hazırlıq və problemin dərki → İnkubasiya → İnspirasiya → Qiymətləndirmə və tətbiq", "Qiymətləndirmə və tətbiq → İnspirasiya → Hazırlıq → İnkubasiya", "İnkubasiya → Tətbiq → Müsahibə → Arxivləmə", "Planlaşdırma → Dərhal tənqid → Ləğv etmə → Hesabat"], "id": 95 },
+      { "m": "Karyera — Müəssisə və İdarəetmə", "q": "Müəssisənin təkmilləşdirilməsi üçün irəli sürülən yeni təkliflərin əsas meyarlarına hansılar daxildir?", "o": ["Problemin dəqiq müəyyən edilməsi, ölçülə bilənlik, iqtisadi cəhətdən əsaslandırılma, müəssisənin məqsədlərinə uyğunluq və icra planı.", "Heç bir xərc, vaxt və fayda hesablamasının aparılmaması.", "Müəssisənin ümumi strategiyası və dəyərlərinə zidd olması.", "Problemin və icra mərhələlərinin qeyri-müəyyən saxlanılması."], "id": 96 },
+      { "m": "İKT", "q": "Fayl sistemi 4 KB klaster ölçüsündən istifadə edir. Ölçüsü 10 KB olan fayl diskdə neçə KB yer tutacaq?", "o": ["12 KB", "10 KB", "14 KB", "16 KB"], "id": 97 },
+      { "m": "Proqram təminatının quraşdırılması", "q": "Bir müəssisədə eyni fiziki LAN infrastrukturu üzərində Mühasibatlıq, İnsan Resursları və İT şöbələrinin şəbəkə trafikini məntiqi olaraq bir-birindən ayırmaq tələb olunur. Hansı texnologiyadan istifadə edilməlidir?", "o": ["VLAN – vahid fiziki şəbəkəni məntiqi olaraq ayrı-ayrı yayım domenlərinə bölür.", "WAN – bütün kompüterlərin fiziki məsafəsini azaldır.", "DNS – kompüterləri şöbələrə görə avtomatik qruplaşdırır.", "FTP – lokal şəbəkədə trafik bölmələri yaradır."], "id": 98 },
+      { "m": "Sağlamlıq və əməyin mühafizəsi", "q": "İT laboratoriyasında kompüterlərin havalandırma dəlikləri sənədlərlə örtülüb və avadanlıqlar həddindən artıq qızır. Əsas təhlükə hansıdır?", "o": ["Avadanlığın həddindən artıq qızması nəticəsində yanğın və texniki nasazlıq riskinin artması.", "Monitorun təsvir ölçüsünün avtomatik azalması.", "İnternet bağlantısının sürətinin artması.", "Operativ yaddaşın avtomatik genişlənməsi."], "id": 99 },
+      { "m": "İngilis Dili (A2) — Internal and External Computer Devices", "q": "Inside the computer case, there is a small chip that acts as the 'brain' of the computer, calculates data, and runs all programs. What is this internal component called?", "o": ["CPU (Central Processing Unit)", "Monitor", "Keyboard", "USB Flash Drive"], "id": 100 }
+    ];
 
     const OPTION_PERMS = [
       [2, 3, 1, 0], [1, 2, 0, 3], [2, 0, 3, 1], [0, 1, 2, 3],
@@ -1552,7 +551,6 @@
     let liveListenerRef = null;
     let timerInterval = null;
     let lastFirebaseError = "";
-    let activeAdminDetailId = "";
 
     function normalizePersonKey(name) {
       return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
@@ -1658,7 +656,9 @@
 
     window.addEventListener("online", () => {
       updateSyncBadge();
-      if (state.pendingCloudSync && state.lastReport) pushReportToFirebase(state.lastReport);
+      if (state.pendingCloudSync && state.lastReport) {
+        pushReportToFirebase(state.lastReport);
+      }
     });
     window.addEventListener("offline", updateSyncBadge);
 
@@ -1761,9 +761,14 @@
       const currentKey = normalizePersonKey(state.studentName);
       const sessionsMap = loadSessionsMap();
 
-      if (targetKey === currentKey && state.attemptId && !state.submitted) {
-        // Mövcud aktiv sessiyaya davam et
-      } else if (sessionsMap[targetKey] && sessionsMap[targetKey].attemptId && !sessionsMap[targetKey].submitted) {
+      if (targetKey === currentKey && state.attemptId && !state.submitted && state.endTime > Date.now()) {
+        // Aktiv imtahana davam et
+      } else if (
+        sessionsMap[targetKey] &&
+        sessionsMap[targetKey].attemptId &&
+        !sessionsMap[targetKey].submitted &&
+        sessionsMap[targetKey].endTime > Date.now()
+      ) {
         state = {
           ...defaultState(),
           ...sessionsMap[targetKey],
@@ -1794,6 +799,10 @@
     function prepareNewStudentForm() {
       const nameInput = document.getElementById("studentName");
       nameInput.value = "";
+      if (state.submitted) {
+        state = defaultState();
+        saveLocalState();
+      }
       const notice = document.getElementById("startScreenNotice");
       notice.textContent = "Yeni tələbə üçün ad və soyad yazın, sonra 'İmtahana Başla / Davam Et' düyməsinə basın.";
       notice.classList.remove("hidden");
@@ -1802,7 +811,8 @@
     }
 
     function backToStart() {
-      document.getElementById("studentName").value = (state.attemptId && !state.submitted) ? (state.studentName || "") : "";
+      document.getElementById("studentName").value =
+        (state.attemptId && !state.submitted) ? (state.studentName || "") : "";
       showExamScreen("start");
     }
 
@@ -1919,7 +929,8 @@
       const details = [];
 
       QUESTIONS.forEach((item) => {
-        const chosenIdx = state.answers[item.id];
+        const rawChosen = state.answers[item.id];
+        const chosenIdx = Number.isInteger(rawChosen) ? rawChosen : -1;
         const correctText = item.o[0];
         const opts = getShuffledOptions(item);
         const correctSlotIdx = opts.findIndex((o) => o.isCorrect);
@@ -1930,7 +941,7 @@
           isCorrect: o.isCorrect
         }));
 
-        if (chosenIdx === undefined || !opts[chosenIdx]) {
+        if (chosenIdx < 0 || !opts[chosenIdx]) {
           blankCount++;
           blankQuestions.push(item.id);
           details.push({
@@ -1988,8 +999,9 @@
         }
       });
 
-      const elapsedSec = state.startedAt
-        ? Math.min(EXAM_DURATION_SEC, Math.max(1, Math.round((Date.now() - state.startedAt) / 1000)))
+      const now = Date.now();
+      const elapsedSec = (state.startedAt && now >= state.startedAt)
+        ? Math.min(EXAM_DURATION_SEC, Math.max(1, Math.round((now - state.startedAt) / 1000)))
         : EXAM_DURATION_SEC;
 
       return {
@@ -2052,14 +1064,18 @@
         .set(report)
         .then(() => {
           lastFirebaseError = "";
-          state.pendingCloudSync = false;
-          saveLocalState();
+          if (state.lastReport && state.lastReport.attemptId === report.attemptId) {
+            state.pendingCloudSync = false;
+            saveLocalState();
+          }
           if (adminUnlocked) loadAdminResults();
         })
         .catch((err) => {
           lastFirebaseError = (err && (err.code || err.message)) ? String(err.code || err.message) : "Yazma xətası";
-          state.pendingCloudSync = true;
-          saveLocalState();
+          if (state.lastReport && state.lastReport.attemptId === report.attemptId) {
+            state.pendingCloudSync = true;
+            saveLocalState();
+          }
         });
     }
 
@@ -2087,7 +1103,7 @@
 
         let optsHtml = `<div class="review-opt-list">`;
         (d.options || []).forEach((opt, idx) => {
-          const isChosen = (d.chosenIdx === idx) || (d.status !== "blank" && opt.text === d.chosenText);
+          const isChosen = d.chosenIdx === idx;
           let cls = "review-opt";
           let rightTag = "";
 
@@ -2196,6 +1212,7 @@
         liveListenerRef = null;
       }
       document.getElementById("adminPanelScreen").classList.add("hidden");
+      document.getElementById("studentDetailBox").classList.add("hidden");
     }
 
     function mergeAllRecords(firebaseData) {
@@ -2218,6 +1235,8 @@
       if (!adminUnlocked) return;
       adminRecordsCache = mergeAllRecords({});
       renderAdminTable(adminRecordsCache);
+      document.getElementById("adminDbInfo").textContent =
+        `Cəmi qeyd: ${Object.keys(adminRecordsCache).length} nəticə${lastFirebaseError ? " (" + lastFirebaseError + ")" : ""}`;
 
       if (!db) return;
       if (liveListenerRef) liveListenerRef.off("value");
@@ -2269,16 +1288,16 @@
       if (!adminUnlocked) return;
       const r = adminRecordsCache[attemptId];
       if (!r) return;
-      activeAdminDetailId = attemptId;
       const box = document.getElementById("studentDetailBox");
       box.classList.remove("hidden");
       const details = r.details || [];
       box.innerHTML = `
         <h3>${escapeHtml(r.name)} — Ətraflı Təhlil (${r.correctCount}/${r.total} — ${r.percent}%)</h3>
         <div class="filter-bar">
-          <button type="button" class="${filterMode === "all" ? "" : "secondary"} small" onclick="window.showStudentDetail('${escapeHtml(attemptId)}', 'all')">Hamısı</button>
-          <button type="button" class="${filterMode === "wrong" ? "" : "secondary"} small" onclick="window.showStudentDetail('${escapeHtml(attemptId)}', 'wrong')">Yanlışlar</button>
-          <button type="button" class="${filterMode === "correct" ? "" : "secondary"} small" onclick="window.showStudentDetail('${escapeHtml(attemptId)}', 'correct')">Doğrular</button>
+          <button type="button" class="${filterMode === "all" ? "" : "secondary"} small" onclick="window.showStudentDetail('${escapeHtml(attemptId)}', 'all')">Hamısı (${details.length})</button>
+          <button type="button" class="${filterMode === "wrong" ? "" : "secondary"} small" onclick="window.showStudentDetail('${escapeHtml(attemptId)}', 'wrong')">Yanlışlar (${r.wrongCount ?? 0})</button>
+          <button type="button" class="${filterMode === "correct" ? "" : "secondary"} small" onclick="window.showStudentDetail('${escapeHtml(attemptId)}', 'correct')">Doğrular (${r.correctCount ?? 0})</button>
+          <button type="button" class="${filterMode === "blank" ? "" : "secondary"} small" onclick="window.showStudentDetail('${escapeHtml(attemptId)}', 'blank')">Boşlar (${r.blankCount ?? 0})</button>
         </div>
         ${renderDetailedQuestionsHtml(details, filterMode)}
       `;
@@ -2346,10 +1365,14 @@
 
     // Başlanğıc bərpa
     updateSyncBadge();
+    if (state.pendingCloudSync && state.lastReport && navigator.onLine) {
+      pushReportToFirebase(state.lastReport);
+    }
+
     if (state.submitted && state.lastReport) {
       showExamScreen("result");
       renderStudentResult(state.lastReport);
-    } else if (state.attemptId && state.studentName) {
+    } else if (state.attemptId && state.studentName && state.endTime > Date.now()) {
       document.getElementById("studentName").value = state.studentName;
       showExamScreen("exam");
       renderAllQuestions();
